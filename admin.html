@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal — The Artisan Hub</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <!-- AUTH GATE -->
+  <div id="auth-gate" class="auth-gate">
+    <div class="surface-card auth-card">
+      <img src="assets/logo.png" alt="The Artisan Hub Logo" />
+      <h1>The Artisan Hub</h1>
+      <p class="subtitle">Admin Portal Sign In</p>
+
+      <div id="auth-error" class="error-msg"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="admin-email">Admin Email</label>
+          <input type="email" id="admin-email" class="form-control" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="admin-password">Password</label>
+          <input type="password" id="admin-password" class="form-control" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;" id="login-btn">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN SHELL (hidden until ADMIN_UID verified) -->
+  <div id="admin-shell" class="admin-shell" style="display: none;">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/logo.png" alt="Logo" />
+        <div>
+          <div class="name">The Artisan Hub</div>
+          <div class="role">Admin Portal</div>
+        </div>
+      </div>
+
+      <button class="nav-item active" data-view="categories">🏷️ Categories</button>
+      <button class="nav-item" data-view="products">🧶 Products</button>
+      <button class="nav-item" data-view="inventory">📦 Inventory</button>
+      <button class="nav-item" data-view="orders">🧾 Orders</button>
+      <button class="nav-item" data-view="reports">📊 Reports</button>
+
+      <div class="sidebar-footer">
+        <button id="theme-toggle-btn" class="btn btn-outline" onclick="toggleTheme()">🌙 Dark</button>
+        <button id="logout-btn" class="btn btn-outline">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button id="mobile-menu-btn" class="btn btn-outline mobile-menu-btn">☰</button>
+          <h2 id="topbar-title">Categories</h2>
+        </div>
+        <span id="admin-email-badge" style="font-size: 0.85rem; color: var(--text-muted);"></span>
+      </header>
+
+      <main class="content">
+        <!-- CATEGORIES VIEW -->
+        <section id="view-categories" class="view-panel active">
+          <div class="panel-header">
+            <p style="margin: 0; color: var(--text-muted);">
+              Organize your storefront sections (e.g., Keychains, Bags, Flowers, Home Decor).
+            </p>
+            <button id="add-category-btn" class="btn btn-primary">+ Add Category</button>
+          </div>
+
+          <div class="surface-card table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Category Name</th>
+                  <th>Slug</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="categories-tbody">
+                <tr>
+                  <td colspan="5" style="text-align: center; color: var(--text-muted);">Loading categories...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- PLACEHOLDER VIEWS (built in upcoming steps) -->
+        <!-- PRODUCTS VIEW -->
+        <section id="view-products" class="view-panel">
+          <div class="panel-header">
+            <p style="margin: 0; color: var(--text-muted);">
+              Add crochet products with auto-compressed WebP images uploaded to Cloudinary.
+            </p>
+            <button id="add-product-btn" class="btn btn-primary">+ Add Product</button>
+          </div>
+
+          <div class="surface-card table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="products-tbody">
+                <tr>
+                  <td colspan="7" style="text-align: center; color: var(--text-muted);">Loading products...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- INVENTORY VIEW -->
+        <section id="view-inventory" class="view-panel">
+          <div class="stat-grid">
+            <div class="surface-card stat-card">
+              <div class="stat-label">Total Products</div>
+              <div class="stat-value" id="inv-stat-total">0</div>
+            </div>
+            <div class="surface-card stat-card">
+              <div class="stat-label">In Stock</div>
+              <div class="stat-value" id="inv-stat-instock">0</div>
+            </div>
+            <div class="surface-card stat-card">
+              <div class="stat-label">Low Stock (≤ 2)</div>
+              <div class="stat-value" id="inv-stat-low">0</div>
+            </div>
+            <div class="surface-card stat-card">
+              <div class="stat-label">Out of Stock</div>
+              <div class="stat-value" id="inv-stat-out">0</div>
+            </div>
+          </div>
+
+          <div class="panel-header">
+            <div class="filter-pills" id="inv-filter-pills">
+              <button class="btn btn-outline filter-pill active" data-inv-filter="all">All</button>
+              <button class="btn btn-outline filter-pill" data-inv-filter="in_stock">In Stock</button>
+              <button class="btn btn-outline filter-pill" data-inv-filter="low">Low Stock</button>
+              <button class="btn btn-outline filter-pill" data-inv-filter="out">Out of Stock</button>
+              <button class="btn btn-outline filter-pill" data-inv-filter="mto">Made to Order</button>
+            </div>
+          </div>
+
+          <div class="surface-card table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Type</th>
+                  <th>Stock</th>
+                  <th>Visibility</th>
+                  <th style="text-align: right;">Quick Save</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-tbody">
+                <tr>
+                  <td colspan="5" style="text-align: center; color: var(--text-muted);">Loading inventory...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ORDERS VIEW -->
+        <section id="view-orders" class="view-panel">
+          <div class="panel-header" style="gap: 10px; flex-wrap: wrap;">
+            <div class="filter-pills" id="order-filter-pills">
+              <button class="btn btn-outline filter-pill active" data-order-filter="all">All</button>
+              <button class="btn btn-outline filter-pill" data-order-filter="Pending Payment">Pending Payment</button>
+              <button class="btn btn-outline filter-pill" data-order-filter="Confirmed">Confirmed</button>
+              <button class="btn btn-outline filter-pill" data-order-filter="Shipped">Shipped</button>
+              <button class="btn btn-outline filter-pill" data-order-filter="Delivered">Delivered</button>
+              <button class="btn btn-outline filter-pill" data-order-filter="Cancelled">Cancelled</button>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+              <input
+                type="search"
+                id="order-search-input"
+                class="form-control"
+                style="padding: 6px 10px; font-size: 0.85rem; min-width: 240px;"
+                placeholder="Search order #, mobile, AWB, name..."
+              />
+              <button id="refresh-orders-btn" class="btn btn-outline">↻ Refresh</button>
+            </div>
+          </div>
+
+          <div class="surface-card table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer &amp; Shipping</th>
+                  <th>Items</th>
+                  <th>Total &amp; UPI Ref</th>
+                  <th>Payment</th>
+                  <th>Order Status</th>
+                  <th>Shipment</th>
+                  <th style="text-align: right;">Save</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody">
+                <tr>
+                  <td colspan="7" style="text-align: center; color: var(--text-muted);">Loading orders...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- REPORTS VIEW -->
+        <section id="view-reports" class="view-panel">
+          <div class="stat-grid">
+            <div class="surface-card stat-card">
+              <div class="stat-label">Confirmed Revenue</div>
+              <div class="stat-value" id="rep-stat-revenue">₹0</div>
+            </div>
+            <div class="surface-card stat-card">
+              <div class="stat-label">Total Orders</div>
+              <div class="stat-value" id="rep-stat-orders">0</div>
+            </div>
+            <div class="surface-card stat-card">
+              <div class="stat-label">Pending Verification</div>
+              <div class="stat-value" id="rep-stat-pending">0</div>
+            </div>
+            <div class="surface-card stat-card">
+              <div class="stat-label">Avg. Order Value</div>
+              <div class="stat-value" id="rep-stat-aov">₹0</div>
+            </div>
+          </div>
+
+          <div class="surface-card" style="padding: 20px;">
+            <h3 style="margin: 0 0 6px; font-size: 1.05rem;">Export Data (CSV)</h3>
+            <p style="margin: 0 0 16px; color: var(--text-muted); font-size: 0.9rem;">
+              Download spreadsheets directly in your browser for bookkeeping or backup.
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button id="export-orders-csv" class="btn btn-primary">⬇ Export Orders CSV</button>
+              <button id="export-inventory-csv" class="btn btn-outline">⬇ Export Inventory CSV</button>
+              <button id="export-ledger-csv" class="btn btn-outline">⬇ Export Stock Ledger CSV</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- CATEGORY MODAL -->
+  <div id="category-modal" class="modal-backdrop">
+    <div class="surface-card modal-box">
+      <div class="modal-header">
+        <h3 id="cat-modal-title">Add Category</h3>
+        <button id="close-cat-modal" class="btn btn-outline" style="padding: 4px 10px;">✕</button>
+      </div>
+
+      <form id="category-form">
+        <input type="hidden" id="cat-id" />
+        <div class="form-group">
+          <label for="cat-name">Category Name</label>
+          <input type="text" id="cat-name" class="form-control" required placeholder="e.g., Crochet Bags" />
+        </div>
+        <div class="form-group">
+          <label for="cat-order">Display Order</label>
+          <input type="number" id="cat-order" class="form-control" min="0" value="1" required />
+        </div>
+        <div class="form-group" style="display: flex; align-items: center; gap: 8px;">
+          <input type="checkbox" id="cat-active" checked />
+          <label for="cat-active" style="margin: 0;">Visible on storefront</label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-cat-btn" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-cat-btn">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- PRODUCT MODAL -->
+  <div id="product-modal" class="modal-backdrop">
+    <div class="surface-card modal-box modal-wide">
+      <div class="modal-header">
+        <h3 id="prod-modal-title">Add Product</h3>
+        <button id="close-prod-modal" class="btn btn-outline" style="padding: 4px 10px;">✕</button>
+      </div>
+
+      <form id="product-form">
+        <input type="hidden" id="prod-id" />
+
+        <div class="form-group">
+          <label for="prod-name">Product Name</label>
+          <input type="text" id="prod-name" class="form-control" required placeholder="e.g., Sunflower Crochet Keychain" />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="prod-category">Category</label>
+            <select id="prod-category" class="form-control" required>
+              <option value="">Select category...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="prod-sku">SKU (optional)</label>
+            <input type="text" id="prod-sku" class="form-control" placeholder="e.g., TAH-KEY-001" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="prod-price">Price (₹)</label>
+            <input type="number" id="prod-price" class="form-control" min="0" step="1" required placeholder="299" />
+          </div>
+          <div class="form-group">
+            <label for="prod-stock">Stock Quantity</label>
+            <input type="number" id="prod-stock" class="form-control" min="0" step="1" value="1" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prod-desc">Description</label>
+          <textarea id="prod-desc" class="form-control" rows="3" placeholder="Yarn type, dimensions, care notes..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="prod-images">Product Images (auto-compressed to WebP, max 5 MB each)</label>
+          <input type="file" id="prod-images" class="form-control" accept="image/png,image/jpeg,image/webp" multiple />
+          <div id="upload-status" class="upload-status"></div>
+          <div id="image-preview-strip" class="image-preview-strip"></div>
+        </div>
+
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 8px;">
+          <label style="display: flex; align-items: center; gap: 6px; font-size: 0.88rem; cursor: pointer;">
+            <input type="checkbox" id="prod-mto" /> Made to Order
+          </label>
+          <label style="display: flex; align-items: center; gap: 6px; font-size: 0.88rem; cursor: pointer;">
+            <input type="checkbox" id="prod-listed" checked /> Listed on Storefront
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-prod-btn" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-prod-btn">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

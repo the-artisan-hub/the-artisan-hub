@@ -1,0 +1,136 @@
+/* css/theme.css — The Artisan Hub (Derived from Logo) */
+:root {
+  /* Neutrals */
+  --bg-page: #FAF6EE;          /* Warm cream from logo */
+  --bg-surface: #FFFFFF;
+  --bg-muted: #F1EAE0;
+  --text-main: #14215B;        /* Royal navy from logo */
+  --text-muted: #525B7A;
+  --border-subtle: #E2D9CB;
+
+  /* Brand Colors */
+  --brand-primary: #14215B;    /* Royal navy */
+  --brand-primary-hover: #0E1740;
+  --brand-text-on-primary: #FAF6EE;
+
+  --brand-accent: #C83A26;     /* Vermilion red */
+  --brand-accent-hover: #A82E1D;
+
+  --accent-magenta: #C60E5A;   /* Rani pink */
+  --accent-teal: #006B6B;      /* Deep teal */
+  --accent-gold: #F0A500;      /* Marigold gold */
+
+  /* Status Pills */
+  --status-ok-bg: #E0F2F1;
+  --status-ok-text: #005A5A;
+  --status-warn-bg: #FFF3D1;
+  --status-warn-text: #8A5A00;
+  --status-danger-bg: #FDE8E6;
+  --status-danger-text: #A82E1D;
+
+  /* Layout */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 2px 6px rgba(20, 33, 91, 0.06);
+  --shadow-md: 0 8px 24px rgba(20, 33, 91, 0.10);
+}
+
+[data-theme="dark"] {
+  /* Neutrals */
+  --bg-page: #111320;          /* Deep indigo-night */
+  --bg-surface: #1A1E33;
+  --bg-muted: #242945;
+  --text-main: #FAF6EE;
+  --text-muted: #B4B8CC;
+  --border-subtle: #2E3454;
+
+  /* Brand Colors */
+  --brand-primary: #F0A500;    /* Marigold gold */
+  --brand-primary-hover: #F5BE42;
+  --brand-text-on-primary: #111320;
+
+  --brand-accent: #E05A47;     /* Soft vermilion */
+  --brand-accent-hover: #EC7462;
+
+  --accent-magenta: #E84A8A;
+  --accent-teal: #26A6A6;
+  --accent-gold: #F5BE42;
+
+  /* Status Pills */
+  --status-ok-bg: #0E3333;
+  --status-ok-text: #6EE0E0;
+  --status-warn-bg: #3B2D0B;
+  --status-warn-text: #FFD166;
+  --status-danger-bg: #3E1C18;
+  --status-danger-text: #F79A8F;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.30);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--brand-primary);
+  color: var(--brand-text-on-primary);
+}
+.btn-primary:hover { background-color: var(--brand-primary-hover); }
+
+.btn-accent {
+  background-color: var(--brand-accent);
+  color: #FFFFFF;
+}
+.btn-accent:hover { background-color: var(--brand-accent-hover); }
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--text-main);
+  border-color: var(--border-subtle);
+}
+.btn-outline:hover { background-color: var(--bg-muted); }
+
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.badge-ok { background: var(--status-ok-bg); color: var(--status-ok-text); }
+.badge-warn { background: var(--status-warn-bg); color: var(--status-warn-text); }
+.badge-danger { background: var(--status-danger-bg); color: var(--status-danger-text); }
