@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — The Artisan Hub</title>
+  <meta name="description" content="Get in touch with The Artisan Hub for custom crochet orders, bulk requests, or order support." />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/store.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="store-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="assets/logo.png" alt="The Artisan Hub Logo" />
+        <div>
+          <div class="brand-title">The Artisan Hub</div>
+          <div class="brand-tagline">Curating Crafts. Celebrating Artisans</div>
+        </div>
+      </a>
+
+      <div class="header-right">
+        <button id="theme-toggle-btn" class="btn btn-outline" onclick="toggleTheme()">🌙 Dark</button>
+        <a href="index.html" class="btn btn-primary" style="text-decoration: none; white-space: nowrap;">← Store</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="store-main" style="max-width: 760px; margin: 28px auto; padding: 0 16px;">
+    <div style="text-align: center; margin-bottom: 24px;">
+      <h1 style="margin: 0 0 8px;">Contact Us</h1>
+      <p style="color: var(--text-muted); margin: 0;">
+        Have a question about an order, custom crochet piece, or bulk request? We'd love to hear from you.
+      </p>
+    </div>
+
+    <!-- QUICK CONTACT OPTIONS -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 24px;">
+      <a
+        id="contact-wa-card"
+        href="https://wa.me/919654455814"
+        target="_blank"
+        rel="noopener"
+        class="surface-card"
+        style="padding: 16px; text-decoration: none; color: inherit; text-align: center;"
+      >
+        <div style="font-size: 1.6rem; margin-bottom: 6px;">💬</div>
+        <strong>WhatsApp</strong>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Fastest response</div>
+      </a>
+
+      <a
+        href="mailto:theartisanhub@zohomail.com"
+        class="surface-card"
+        style="padding: 16px; text-decoration: none; color: inherit; text-align: center;"
+      >
+        <div style="font-size: 1.6rem; margin-bottom: 6px;">✉️</div>
+        <strong>Email</strong>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">hello@example.com</div>
+      </a>
+
+      <a
+        href="https://instagram.com/yourhandle"
+        target="_blank"
+        rel="noopener"
+        class="surface-card"
+        style="padding: 16px; text-decoration: none; color: inherit; text-align: center;"
+      >
+        <div style="font-size: 1.6rem; margin-bottom: 6px;">📸</div>
+        <strong>Instagram</strong>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">@yourhandle</div>
+      </a>
+    </div>
+
+    <!-- MESSAGE FORM -->
+    <div class="surface-card" style="padding: 22px;">
+      <h3 style="margin: 0 0 6px;">Send a Message</h3>
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin: 0 0 16px;">
+        Leave your details below and we'll get back to you shortly.
+      </p>
+
+      <div id="contact-error" class="checkout-error" style="display: none; margin-bottom: 12px;"></div>
+      <div
+        id="contact-success"
+        style="display: none; padding: 12px; border-radius: 8px; background: rgba(46, 125, 50, 0.12); color: #2e7d32; font-size: 0.9rem; margin-bottom: 14px;"
+      >
+        ✅ Message sent! We'll reach out to you soon.
+      </div>
+
+      <form id="contact-form" style="display: flex; flex-direction: column; gap: 12px;">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="contact-name">Your Name</label>
+            <input type="text" id="contact-name" class="form-control" required placeholder="Full name" />
+          </div>
+          <div class="form-group">
+            <label for="contact-phone">Mobile Number</label>
+            <input
+              type="tel"
+              id="contact-phone"
+              class="form-control"
+              inputmode="numeric"
+              maxlength="10"
+              minlength="10"
+              pattern="[0-9]{10}"
+              required
+              placeholder="10-digit mobile number"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-subject">Subject</label>
+          <select id="contact-subject" class="form-control">
+            <option value="General Inquiry">General Inquiry</option>
+            <option value="Custom Order Request">Custom Order Request</option>
+            <option value="Order Support">Order Support</option>
+            <option value="Bulk / Gifting Inquiry">Bulk / Gifting Inquiry</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-message">Message</label>
+          <textarea
+            id="contact-message"
+            class="form-control"
+            rows="4"
+            required
+            placeholder="Tell us how we can help..."
+          ></textarea>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px;">
+          <button type="submit" id="contact-submit-btn" class="btn btn-primary" style="flex: 1; min-width: 160px;">
+            Send Message
+          </button>
+          <button type="button" id="contact-send-wa-btn" class="btn btn-accent" style="flex: 1; min-width: 160px;">
+            💬 Send via WhatsApp
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="store-footer">
+    © 2026 The Artisan Hub • Handcrafted Crochet Goods
+  </footer>
+
+  <script type="module">
+    import { db } from "./js/firebase-config.js";
+    import {
+      collection,
+      addDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const ADMIN_WHATSAPP = "919654455814"; // ← Replace with your WhatsApp number
+
+    const form = document.getElementById("contact-form");
+    const nameInput = document.getElementById("contact-name");
+    const phoneInput = document.getElementById("contact-phone");
+    const subjectInput = document.getElementById("contact-subject");
+    const messageInput = document.getElementById("contact-message");
+    const submitBtn = document.getElementById("contact-submit-btn");
+    const sendWaBtn = document.getElementById("contact-send-wa-btn");
+    const errorEl = document.getElementById("contact-error");
+    const successEl = document.getElementById("contact-success");
+
+    document.getElementById("contact-wa-card").href = `https://wa.me/${ADMIN_WHATSAPP}`;
+
+    phoneInput.addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
+    });
+
+    // Option 1: Save message to Firestore
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorEl.style.display = "none";
+      successEl.style.display = "none";
+
+      const phone = phoneInput.value.trim();
+      if (!/^\d{10}$/.test(phone)) {
+        errorEl.textContent = "Please enter a valid 10-digit mobile number.";
+        errorEl.style.display = "block";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
+      try {
+        await addDoc(collection(db, "messages"), {
+          name: nameInput.value.trim(),
+          phone,
+          subject: subjectInput.value,
+          message: messageInput.value.trim(),
+          status: "New",
+          created_at: serverTimestamp()
+        });
+        form.reset();
+        successEl.style.display = "block";
+      } catch (err) {
+        errorEl.textContent = "Could not send message: " + err.message;
+        errorEl.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Message";
+      }
+    });
+
+    // Option 2: Open pre-filled message in WhatsApp
+    sendWaBtn.addEventListener("click", () => {
+      const name = nameInput.value.trim() || "Customer";
+      const phone = phoneInput.value.trim();
+      const subject = subjectInput.value;
+      const msg = messageInput.value.trim();
+
+      if (!msg) {
+        errorEl.textContent = "Please write a short message first.";
+        errorEl.style.display = "block";
+        messageInput.focus();
+        return;
+      }
+
+      errorEl.style.display = "none";
+      const waText =
+        `Hi! I'm reaching out from *The Artisan Hub*.\n\n` +
+        `*Name:* ${name}\n` +
+        (phone ? `*Phone:* ${phone}\n` : "") +
+        `*Topic:* ${subject}\n\n` +
+        `*Message:*\n${msg}`;
+
+      window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(waText)}`, "_blank");
+    });
+  </script>
+</body>
+</html>

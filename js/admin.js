@@ -86,12 +86,17 @@ loginForm.addEventListener("submit", async (e) => {
 logoutBtn.addEventListener("click", () => signOut(auth));
 
 let ordersUnsubscribe = null;
+let messagesUnsubscribe = null;
 
 onAuthStateChanged(auth, (user) => {
   if (!user) {
     if (ordersUnsubscribe) {
       ordersUnsubscribe();
       ordersUnsubscribe = null;
+    }
+    if (messagesUnsubscribe) {
+      messagesUnsubscribe();
+      messagesUnsubscribe = null;
     }
     authGate.style.display = "flex";
     adminShell.style.display = "none";
@@ -112,6 +117,7 @@ onAuthStateChanged(auth, (user) => {
   loadCategories();
   loadProducts();
   loadOrders();
+  loadMessages();
 });
 
 // --- NAVIGATION ---
@@ -120,7 +126,8 @@ const VIEW_TITLES = {
   products: "Products",
   inventory: "Inventory",
   orders: "Orders",
-  reports: "Reports"
+  reports: "Reports",
+  messages: "Messages"
 };
 
 navItems.forEach((btn) => {
@@ -1177,5 +1184,128 @@ if (exportLedgerCsvBtn) {
     } catch (err) {
       alert("Failed to export stock ledger: " + err.message);
     }
+  });
+}
+// --- MESSAGES / INQUIRIES ---
+const messagesTbody = document.getElementById("messages-tbody");
+const msgFilterPills = document.querySelectorAll("[data-msg-filter]");
+const refreshMessagesBtn = document.getElementById("refresh-messages-btn");
+const msgStatTotal = document.getElementById("msg-stat-total");
+const msgStatNew = document.getElementById("msg-stat-new");
+const msgStatResolved = document.getElementById("msg-stat-resolved");
+
+let messagesCache = [];
+let activeMsgFilter = "all";
+
+msgFilterPills.forEach((pill) => {
+  pill.addEventListener("click", () => {
+    msgFilterPills.forEach((p) => p.classList.remove("active"));
+    pill.classList.add("active");
+    activeMsgFilter = pill.dataset.msgFilter;
+    renderMessages();
+  });
+});
+
+if (refreshMessagesBtn) {
+  refreshMessagesBtn.addEventListener("click", loadMessages);
+}
+
+function loadMessages() {
+  if (!messagesTbody) return;
+  if (messagesUnsubscribe) messagesUnsubscribe();
+
+  messagesUnsubscribe = onSnapshot(
+    collection(db, "messages"),
+    (snap) => {
+      messagesCache = snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.created_at?.seconds || 0) - (a.created_at?.seconds || 0));
+      renderMessages();
+    },
+    (err) => {
+      messagesTbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--status-danger-text);">Failed to load messages: ${err.message}</td></tr>`;
+    }
+  );
+}
+
+function renderMessages() {
+  if (!messagesTbody) return;
+
+  const total = messagesCache.length;
+  const newCount = messagesCache.filter((m) => (m.status || "New") === "New").length;
+  const resolvedCount = messagesCache.filter((m) => m.status === "Resolved").length;
+
+  if (msgStatTotal) msgStatTotal.textContent = total;
+  if (msgStatNew) msgStatNew.textContent = newCount;
+  if (msgStatResolved) msgStatResolved.textContent = resolvedCount;
+
+  const filtered = messagesCache.filter((m) => {
+    const status = m.status || "New";
+    return activeMsgFilter === "all" ? true : status === activeMsgFilter;
+  });
+
+  if (!filtered.length) {
+    messagesTbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">No messages match this filter.</td></tr>`;
+    return;
+  }
+
+  messagesTbody.innerHTML = filtered
+    .map((m) => {
+      const dateStr = m.created_at?.toDate
+        ? m.created_at.toDate().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
+        : "-";
+      const status = m.status || "New";
+      const badgeClass =
+        status === "Resolved" ? "badge-ok" : status === "Read" ? "badge-warn" : "badge-danger";
+
+      const contactParts = [m.email, m.phone].filter(Boolean).join(" • ");
+
+      return `
+      <tr>
+        <td style="white-space:nowrap;font-size:0.84rem;color:var(--text-muted);">${dateStr}</td>
+        <td style="min-width:160px;">
+          <strong>${m.name || "Visitor"}</strong>
+          ${contactParts ? `<div style="font-size:0.78rem;color:var(--text-muted);">${contactParts}</div>` : ""}
+        </td>
+        <td class="msg-body-cell">
+          ${m.subject ? `<div style="font-weight:600;margin-bottom:2px;">${m.subject}</div>` : ""}
+          <div style="font-size:0.85rem;color:var(--text-muted);white-space:pre-line;">${m.message || "-"}</div>
+        </td>
+        <td><span class="badge ${badgeClass}">${status}</span></td>
+        <td style="text-align:right;white-space:nowrap;">
+          <select class="form-control" style="display:inline-block;width:auto;padding:4px 8px;font-size:0.8rem;margin-right:4px;" data-msg-status="${m.id}">
+            <option value="New" ${status === "New" ? "selected" : ""}>New</option>
+            <option value="Read" ${status === "Read" ? "selected" : ""}>Read</option>
+            <option value="Resolved" ${status === "Resolved" ? "selected" : ""}>Resolved</option>
+          </select>
+          <button class="btn btn-outline" style="padding:4px 8px;font-size:0.8rem;color:var(--status-danger-text);" data-del-msg="${m.id}">Delete</button>
+        </td>
+      </tr>`;
+    })
+    .join("");
+
+  messagesTbody.querySelectorAll("[data-msg-status]").forEach((sel) => {
+    sel.addEventListener("change", async () => {
+      const id = sel.dataset.msgStatus;
+      try {
+        await updateDoc(doc(db, "messages", id), {
+          status: sel.value,
+          updated_at: serverTimestamp()
+        });
+      } catch (err) {
+        alert("Failed to update status: " + err.message);
+      }
+    });
+  });
+
+  messagesTbody.querySelectorAll("[data-del-msg]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      if (!confirm("Delete this message?")) return;
+      try {
+        await deleteDoc(doc(db, "messages", btn.dataset.delMsg));
+      } catch (err) {
+        alert("Failed to delete message: " + err.message);
+      }
+    });
   });
 }

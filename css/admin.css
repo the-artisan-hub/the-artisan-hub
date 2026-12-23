@@ -410,3 +410,9 @@ table.data-table th {
   color: var(--brand-text-on-primary);
   border-color: var(--brand-primary);
 }
+/* Messages Tab */
+.msg-body-cell {
+  min-width: 240px;
+  max-width: 420px;
+  word-break: break-word;
+}

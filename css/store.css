@@ -639,3 +639,157 @@
     margin-bottom: 14px;
   }
 }
+/* --- Mobile-Responsive Checkout & Orders Modal --- */
+.modal-backdrop {
+  padding: 12px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.checkout-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  padding: 18px;
+}
+
+.checkout-modal *,
+.checkout-modal *::before,
+.checkout-modal *::after {
+  box-sizing: border-box;
+}
+
+.upi-qr-img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 600px) {
+  .modal-backdrop {
+    padding: 8px;
+    align-items: flex-start;
+  }
+
+  .checkout-modal {
+    padding: 14px;
+    max-height: 92dvh;
+    border-radius: 12px;
+  }
+
+  .form-grid-2 {
+    grid-template-columns: 1fr !important;
+    gap: 10px;
+  }
+}
+/* --- Mobile-Responsive Cart Drawer (Sticky Footer Fix) --- */
+.cart-drawer {
+  width: min(100vw, 400px);
+  max-width: 100%;
+  height: 100vh;      /* fallback */
+  height: 100dvh;     /* exact visible mobile viewport height */
+  max-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.cart-drawer .drawer-header,
+.cart-drawer .drawer-footer {
+  flex-shrink: 0;
+}
+
+.cart-drawer .drawer-items {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.cart-drawer .drawer-footer {
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+/* --- Responsive Header & Mobile Menu --- */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.menu-toggle-btn {
+  display: none;
+  padding: 6px 10px;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .brand-tagline {
+    display: none; /* Keeps brand compact on narrow screens */
+  }
+
+  .cart-label {
+    display: none; /* Shows icon + count badge only on mobile */
+  }
+
+  .menu-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header-actions {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 190px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 10px;
+    background: var(--bg-surface, var(--bg-card, #fff));
+    border: 1px solid var(--border-color, #e0e0e0);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+  }
+
+  .header-actions.open {
+    display: flex;
+  }
+
+  .header-actions .btn {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+/* --- Keep Track Order Visible in Header --- */
+.track-label-short {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .track-label-full {
+    display: none;
+  }
+
+  .track-label-short {
+    display: inline;
+  }
+
+  .track-btn,
+  .cart-btn {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+}

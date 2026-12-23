@@ -37,13 +37,30 @@
         </div>
       </a>
 
-      <div class="header-actions">
-        <button id="theme-toggle-btn" class="btn btn-outline" onclick="toggleTheme()">🌙 Dark</button>
-        <button id="my-orders-btn" class="btn btn-outline">My Orders</button>
-        <button id="buyer-signout-btn" class="btn btn-outline" style="display: none;">Sign Out</button>
-        <button id="open-cart-btn" class="btn btn-primary cart-btn">
-          🛒 Cart <span id="cart-count" class="cart-count">0</span>
+      <div class="header-right">
+        <!-- Always visible on mobile & desktop -->
+        <button id="open-track-btn" class="btn btn-outline track-btn">
+          📦 <span class="track-label-full">Track Order</span><span class="track-label-short">Track</span>
         </button>
+
+        <button id="open-cart-btn" class="btn btn-primary cart-btn">
+          🛒 <span class="cart-label">Cart</span> <span id="cart-count" class="cart-count">0</span>
+        </button>
+        
+
+        <!-- Mobile-only hamburger button -->
+        <button id="menu-toggle-btn" class="btn btn-outline menu-toggle-btn" aria-label="Toggle menu" aria-expanded="false">
+          ☰
+        </button>
+
+        <!-- Inline on desktop, dropdown on mobile -->
+        <nav id="header-actions" class="header-actions">
+          <button id="theme-toggle-btn" class="btn btn-outline" onclick="toggleTheme()">🌙 Dark</button>
+          <button id="my-orders-btn" class="btn btn-outline">My Orders</button>
+          <button id="buyer-login-btn" class="btn btn-outline">Login</button>
+          <a href="contact.html" class="btn btn-outline" style="text-decoration: none;">Contact Us</a>
+          <button id="buyer-signout-btn" class="btn btn-outline" style="display: none;">Sign Out</button>
+        </nav>
       </div>
     </div>
   </header>
@@ -191,13 +208,54 @@
           <div class="upi-box">
             <div style="font-size: 0.85rem; color: var(--text-muted);">Scan &amp; Pay via any UPI App</div>
             <div style="font-size: 1.4rem; font-weight: 800; margin-top: 2px;" id="checkout-total-display">₹0</div>
+            <a
+              id="upi-pay-link"
+              href="#"
+              class="btn btn-primary"
+              style="display: none; width: 100%; margin: 10px 0; text-decoration: none; justify-content: center;"
+            >
+              📲 Pay <span id="upi-pay-amount">₹0</span> via UPI App
+            </a>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin: 4px 0 10px;">
+              If your app (like GPay or BHIM) shows a limit or request error, copy the UPI ID or save the QR below and pay directly inside the app.
+            </p>
+
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;">
+              <button type="button" id="copy-upi-btn" class="btn btn-outline" style="width: 100%; justify-content: center;">
+                📋 Copy UPI ID: <span id="upi-id-label"></span>
+              </button>
+              <a
+                href="assets/upi-qr.png"
+                download="The-Artisan-Hub-UPI-QR.png"
+                class="btn btn-outline"
+                style="width: 100%; text-decoration: none; justify-content: center;"
+              >
+                ⬇ Save QR Image (Upload in GPay / PhonePe)
+              </a>
+            </div>
             <img src="assets/upi-qr.png" alt="UPI Payment QR Code" class="upi-qr-img" onerror="this.style.display='none'; document.getElementById('qr-missing-note').style.display='block';" />
             <div id="qr-missing-note" style="display: none; font-size: 0.8rem; color: var(--text-muted); margin: 8px 0;">
               (Add your QR image to <code>assets/upi-qr.png</code>)
             </div>
-            <div class="form-group" style="text-align: left; margin: 10px 0 0;">
-              <label for="upi-ref">UPI Transaction / UTR Reference (optional now)</label>
-              <input type="text" id="upi-ref" class="form-control" placeholder="e.g., 435612345678" />
+            <div class="form-group" style="text-align: left; margin-top: 12px;">
+              <label for="utr-input">
+                UPI Transaction ID / UTR Number <span style="color:#d9534f;">*</span>
+              </label>
+              <input
+                type="text"
+                id="utr-input"
+                name="upi_ref"
+                class="form-control"
+                placeholder="Enter 12-digit UTR number"
+                inputmode="numeric"
+                maxlength="12"
+                minlength="12"
+                pattern="[0-9]{12}"
+                required
+              />
+              <small style="opacity:0.75; display:block; margin-top:4px;">
+                You'll find the 12-digit UTR / Ref No. in your GPay, PhonePe, or Paytm payment receipt.
+              </small>
             </div>
           </div>
 
@@ -218,6 +276,26 @@
           <div>Order ID: <strong id="confirmed-order-id"></strong></div>
           <div style="margin-top: 4px; color: var(--text-muted);">Status: <strong>Pending Payment</strong></div>
         </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;">
+          <a
+            id="whatsapp-admin-btn"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-accent"
+            style="width: 100%; text-decoration: none; justify-content: center;"
+          >
+            💬 Send Order &amp; Payment Details on WhatsApp
+          </a>
+          <a
+            id="track-order-btn"
+            href="track.html"
+            class="btn btn-outline"
+            style="width: 100%; text-decoration: none; justify-content: center;"
+          >
+            📦 Track This Order
+          </a>
+        </div>
         <button type="button" id="done-continue-btn" class="btn btn-primary" style="width: 100%;">
           Continue Shopping
         </button>
@@ -231,6 +309,93 @@
       <h3 class="checkout-title">My Orders</h3>
       <p class="checkout-subtitle" id="orders-subtitle">Track the status of your orders.</p>
       <div id="my-orders-list" style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px;"></div>
+    </div>
+  </div>
+  <!-- TRACK ORDER MODAL -->
+  <div id="track-modal-backdrop" class="modal-backdrop">
+    <div class="surface-card checkout-modal">
+      <button id="close-track-modal" class="btn btn-outline modal-close-btn">✕</button>
+      <h3 class="checkout-title">Track Your Order</h3>
+      <p class="checkout-subtitle">
+        Enter your 8-character Order ID and 10-digit mobile number.
+      </p>
+
+      <form id="modal-track-form" style="display: flex; flex-direction: column; gap: 12px;">
+        <div class="form-group">
+          <label for="modal-track-id">Order ID</label>
+          <input type="text" id="modal-track-id" class="form-control" placeholder="e.g. A1B2C3D4" required />
+        </div>
+        <div class="form-group">
+          <label for="modal-track-phone">10-Digit Mobile Number</label>
+          <input
+            type="tel"
+            id="modal-track-phone"
+            class="form-control"
+            inputmode="numeric"
+            maxlength="10"
+            minlength="10"
+            pattern="[0-9]{10}"
+            placeholder="9876543210"
+            required
+          />
+        </div>
+        <button type="submit" id="modal-track-submit" class="btn btn-primary" style="width: 100%;">
+          Check Status
+        </button>
+      </form>
+
+      <div id="modal-track-error" style="display: none; color: var(--status-danger-text); font-size: 0.88rem; margin-top: 12px;"></div>
+      <div id="modal-track-result" style="display: none; margin-top: 16px;"></div>
+    </div>
+  </div>
+  <!-- BUYER AUTH MODAL (MOBILE + PASSWORD) -->
+  <div id="auth-modal-backdrop" class="modal-backdrop">
+    <div class="surface-card checkout-modal" style="max-width: 400px;">
+      <button id="close-auth-modal" class="btn btn-outline modal-close-btn">✕</button>
+      <h3 id="auth-modal-title" class="checkout-title">Login</h3>
+      <p class="checkout-subtitle">Use your 10-digit mobile number and password.</p>
+
+      <div id="auth-error" class="checkout-error" style="display: none; margin-bottom: 12px;"></div>
+
+      <form id="mobile-auth-form" style="display: flex; flex-direction: column; gap: 12px;">
+        <div class="form-group">
+          <label for="auth-phone">10-Digit Mobile Number</label>
+          <input
+            type="tel"
+            id="auth-phone"
+            class="form-control"
+            inputmode="numeric"
+            maxlength="10"
+            minlength="10"
+            pattern="[0-9]{10}"
+            placeholder="9876543210"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input
+            type="password"
+            id="auth-password"
+            class="form-control"
+            minlength="6"
+            placeholder="Minimum 6 characters"
+            required
+          />
+        </div>
+
+        <button type="submit" id="auth-submit-btn" class="btn btn-primary" style="width: 100%;">
+          Login
+        </button>
+      </form>
+
+      <p style="text-align: center; font-size: 0.86rem; color: var(--text-muted); margin: 14px 0 0;">
+        <span id="auth-switch-text">New here?</span>
+        <button type="button" id="auth-switch-btn" style="background: none; border: none; color: var(--accent, #2e7d32); font-weight: 600; cursor: pointer; padding: 0;">
+          Create Account
+        </button>
+      </p>
     </div>
   </div>
   <script type="module" src="js/store.js"></script>

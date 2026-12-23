@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Order — The Artisan Hub</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/store.css" />
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="store-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="assets/logo.png" alt="The Artisan Hub Logo" />
+        <div>
+          <div class="brand-title">The Artisan Hub</div>
+          <div class="brand-tagline">Curating Crafts. Celebrating Artisans</div>
+        </div>
+      </a>
+      <div class="header-actions">
+        <button id="theme-toggle-btn" class="btn btn-outline" onclick="toggleTheme()">🌙 Dark</button>
+        <a href="index.html" class="btn btn-outline" style="text-decoration: none;">← Back to Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="store-main" style="max-width: 620px; margin: 32px auto;">
+    <div class="surface-card" style="padding: 24px;">
+      <h2 style="margin: 0 0 6px;">Track Your Order</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0 0 18px;">
+        Enter your 8-character Order ID and the 10-digit mobile number used at checkout.
+      </p>
+
+      <form id="track-form" style="display: flex; flex-direction: column; gap: 12px;">
+        <div class="form-group">
+          <label for="track-order-id">Order ID</label>
+          <input type="text" id="track-order-id" class="form-control" placeholder="e.g. A1B2C3D4" required />
+        </div>
+        <div class="form-group">
+          <label for="track-phone">10-Digit Mobile Number</label>
+          <input type="tel" id="track-phone" class="form-control" inputmode="numeric" maxlength="10" minlength="10" pattern="[0-9]{10}" placeholder="9876543210" required />
+        </div>
+        <button type="submit" id="track-submit-btn" class="btn btn-primary" style="width: 100%;">
+          Check Status
+        </button>
+      </form>
+
+      <div id="track-error" style="display: none; color: var(--status-danger-text); font-size: 0.88rem; margin-top: 14px;"></div>
+      <div id="track-result" style="display: none; margin-top: 20px;"></div>
+    </div>
+  </main>
+
+  <footer class="store-footer">
+    © 2026 The Artisan Hub • Handcrafted Crochet Goods
+  </footer>
+
+  <script type="module">
+    import { db } from "./js/firebase-config.js";
+    import {
+      collection,
+      query,
+      where,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const form = document.getElementById("track-form");
+    const orderIdInput = document.getElementById("track-order-id");
+    const phoneInput = document.getElementById("track-phone");
+    const submitBtn = document.getElementById("track-submit-btn");
+    const errorEl = document.getElementById("track-error");
+    const resultEl = document.getElementById("track-result");
+
+    // Pre-fill Order ID if present in URL (?id=XXXX)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("id")) {
+      orderIdInput.value = params.get("id").trim().toUpperCase();
+    }
+
+    phoneInput.addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorEl.style.display = "none";
+      resultEl.style.display = "none";
+
+      const shortId = orderIdInput.value.replace("#", "").trim().toUpperCase();
+      const phone = phoneInput.value.trim();
+
+      if (!shortId || !/^\d{10}$/.test(phone)) {
+        errorEl.textContent = "Please enter a valid Order ID and 10-digit mobile number.";
+        errorEl.style.display = "block";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Checking...";
+
+      try {
+        const q = query(collection(db, "orders"), where("shipping.phone", "==", phone));
+        const snap = await getDocs(q);
+        const match = snap.docs.find((d) => d.id.slice(0, 8).toUpperCase() === shortId);
+
+        if (!match) {
+          errorEl.textContent = "No order found matching that Order ID and mobile number.";
+          errorEl.style.display = "block";
+          return;
+        }
+
+        const o = match.data();
+        const itemsHtml = (o.items || [])
+          .map((i) => `<li style="margin: 4px 0;">${i.name} × ${i.qty} — ₹${i.line_total}</li>`)
+          .join("");
+        const awbHtml =
+          o.courier_name || o.awb_number
+            ? `<div style="margin-top: 12px; padding: 10px; border-radius: var(--radius-sm); background: var(--bg-muted); font-size: 0.88rem;">
+                 🚚 <strong>${o.courier_name || "Courier"}</strong>${o.awb_number ? ` — AWB: <code>${o.awb_number}</code>` : ""}
+               </div>`
+            : "";
+
+        resultEl.innerHTML = `
+          <div style="border-top: 1px solid var(--border-color, #e0e0e0); padding-top: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <strong style="font-size: 1.05rem;">Order #${shortId}</strong>
+              <span class="badge badge-warn">Payment: ${o.payment_status || "Pending"}</span>
+            </div>
+            <div style="margin-top: 8px; font-size: 0.9rem;">
+              Status: <strong>${o.order_status || "Pending Payment"}</strong>
+            </div>
+            <ul style="padding-left: 18px; margin: 10px 0; font-size: 0.88rem; color: var(--text-muted);">
+              ${itemsHtml}
+            </ul>
+            <div style="font-size: 0.95rem;">Total: <strong>₹${o.total ?? 0}</strong></div>
+            ${awbHtml}
+          </div>`;
+        resultEl.style.display = "block";
+      } catch (err) {
+        errorEl.textContent = "Could not look up order: " + err.message;
+        errorEl.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Check Status";
+      }
+    });
+  </script>
+</body>
+</html>
