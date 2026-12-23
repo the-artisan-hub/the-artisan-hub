@@ -39,8 +39,8 @@ const cartSubtotalEl = document.getElementById("cart-subtotal");
 const checkoutBtn = document.getElementById("checkout-btn");
 
 const CART_KEY = "artisan-hub-cart";
-const UPI_ID = "madhusharma96544@okaxis"; // ← Replace with your actual UPI ID
-const UPI_NAME = "MADHU SHARMA"; // ← Replace with your actual UPI Name
+const UPI_ID = "theartisanhub1226@oksbi"; // ← Replace with your actual UPI ID
+const UPI_NAME = "THE ARTISAN HUB"; // ← Replace with your actual UPI Name
 const ADMIN_WHATSAPP = "919654455814"; // ← Replace with your WhatsApp number
 const SITE_URL = "https://the-artisan-hub.github.io/the-artisan-hub";
 
@@ -435,8 +435,19 @@ function openCheckout() {
   if (!cart.length) return;
   closeCart();
   clearCheckoutError();
+
+  afterAuthAction = "checkout";
+
+  if (!currentUser) {
+    setAuthMode(false);
+    authForm.reset();
+    authModalBackdrop.classList.add("open");
+    return;
+  }
+
   const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
   checkoutTotalDisplay.textContent = `₹${subtotal}`;
+
   // Show direct UPI app button on mobile devices with exact amount
   const upiPayLink = document.getElementById("upi-pay-link");
   const upiPayAmount = document.getElementById("upi-pay-amount");
@@ -456,13 +467,9 @@ function openCheckout() {
   } else if (upiPayLink) {
     upiPayLink.style.display = "none";
   }
-  afterAuthAction = "checkout";
-  if (currentUser) {
-    buyerEmailDisplay.textContent = formatBuyerLabel(currentUser);
-    showStep(stepPay);
-  } else {
-    showStep(stepAuth);
-  }
+
+  buyerEmailDisplay.textContent = formatBuyerLabel(currentUser);
+  showStep(stepPay);
   checkoutBackdrop.classList.add("open");
 }
 
@@ -916,17 +923,22 @@ function setAuthMode(register) {
 }
 
 buyerLoginBtn?.addEventListener("click", () => {
+  afterAuthAction = null;
   setAuthMode(false);
   authForm.reset();
   authModalBackdrop.classList.add("open");
 });
 
 closeAuthModalBtn?.addEventListener("click", () => {
+  afterAuthAction = null;
   authModalBackdrop.classList.remove("open");
 });
 
 authModalBackdrop?.addEventListener("click", (e) => {
-  if (e.target === authModalBackdrop) authModalBackdrop.classList.remove("open");
+  if (e.target === authModalBackdrop) {
+    afterAuthAction = null;
+    authModalBackdrop.classList.remove("open");
+  }
 });
 
 authSwitchBtn?.addEventListener("click", () => setAuthMode(!isRegisterMode));
@@ -953,18 +965,28 @@ authForm?.addEventListener("submit", async (e) => {
 
   try {
     const email = phoneToEmail(phone);
+    let cred;
     if (isRegisterMode) {
-      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      cred = await createUserWithEmailAndPassword(auth, email, password);
       await setDoc(doc(db, "users", cred.user.uid), { phone }, { merge: true });
     } else {
-      await signInWithEmailAndPassword(auth, email, password);
+      cred = await signInWithEmailAndPassword(auth, email, password);
     }
+    currentUser = cred.user;
     authModalBackdrop.classList.remove("open");
+
     if (afterAuthAction === "orders") {
-      afterAuthAction = "checkout";
+      afterAuthAction = null;
       openMyOrders();
+    } else if (afterAuthAction === "checkout" && cart.length) {
+      afterAuthAction = null;
+      openCheckout();
+    } else {
+      afterAuthAction = null;
     }
-  } catch (err) {
+  }
+
+  catch (err) {
     authErrorEl.textContent =
       err.code === "auth/email-already-in-use"
         ? "This mobile number is already registered. Please log in."
@@ -982,6 +1004,7 @@ buyerSignoutBtn?.addEventListener("click", () => signOut(auth));
 
 // Update UI & auto-fill checkout when logged in
 onAuthStateChanged(auth, async (user) => {
+  if (myOrdersBtn) myOrdersBtn.style.display = user ? "inline-flex" : "none";
   if (buyerLoginBtn) buyerLoginBtn.style.display = user ? "none" : "inline-flex";
   if (buyerSignoutBtn) buyerSignoutBtn.style.display = user ? "inline-flex" : "none";
 

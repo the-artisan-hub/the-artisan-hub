@@ -793,3 +793,66 @@
     white-space: nowrap;
   }
 }
+/* --- Uniform Header Button Sizing (Desktop & Mobile) --- */
+.header-right .btn:not(.menu-toggle-btn),
+.header-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  box-sizing: border-box;
+  border-radius: var(--radius-sm, 8px);
+}
+
+/* --- 2-Row Centered Mobile Header (No Hamburger Menu) --- */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .brand-link {
+    justify-content: center;
+  }
+
+  .brand-tagline,
+  .menu-toggle-btn {
+    display: none !important;
+  }
+
+  .header-right {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+  }
+
+  /* Puts nav buttons inline alongside Track & Cart */
+  .header-actions {
+    display: contents;
+  }
+
+  .header-right .btn,
+  .header-actions .btn {
+    width: auto;
+    height: 32px;
+    padding: 0 10px;
+    font-size: 0.78rem;
+    justify-content: center;
+  }
+}
+html, body {
+  overflow-x: hidden;
+}

@@ -41,29 +41,20 @@
       </a>
 
       <div class="header-right">
-        <!-- Always visible on mobile & desktop -->
         <button id="open-track-btn" class="btn btn-outline track-btn">
           📦 <span class="track-label-full">Track Order</span><span class="track-label-short">Track</span>
         </button>
 
+        <button id="my-orders-btn" class="btn btn-outline" style="display: none;">My Orders</button>
+
         <button id="open-cart-btn" class="btn btn-primary cart-btn">
           🛒 <span class="cart-label">Cart</span> <span id="cart-count" class="cart-count">0</span>
         </button>
-        
 
-        <!-- Mobile-only hamburger button -->
-        <button id="menu-toggle-btn" class="btn btn-outline menu-toggle-btn" aria-label="Toggle menu" aria-expanded="false">
-          ☰
-        </button>
-
-        <!-- Inline on desktop, dropdown on mobile -->
-        <nav id="header-actions" class="header-actions">
-          <button id="theme-toggle-btn" class="btn btn-outline" onclick="toggleTheme()">🌙 Dark</button>
-          <button id="my-orders-btn" class="btn btn-outline">My Orders</button>
-          <button id="buyer-login-btn" class="btn btn-outline">Login</button>
-          <a href="contact.html" class="btn btn-outline" style="text-decoration: none;">Contact Us</a>
-          <button id="buyer-signout-btn" class="btn btn-outline" style="display: none;">Sign Out</button>
-        </nav>
+        <a href="contact.html" class="btn btn-outline">Contact Us</a>
+        <button id="buyer-login-btn" class="btn btn-outline">Login</button>
+        <button id="buyer-signout-btn" class="btn btn-outline" style="display: none;">Logout</button>
+        <button id="theme-toggle-btn" class="btn btn-outline" onclick="toggleTheme()">🌙 Dark</button>
       </div>
     </div>
   </header>
