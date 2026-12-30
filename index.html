@@ -1,397 +1,704 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Artisan Hub — Handcrafted Crochet Store</title>
-  <!-- Primary SEO -->
-  <meta name="description" content="Explore ready-to-ship handmade crochet pieces and custom made-to-order creations woven in small batches by The Artisan Hub." />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Artisan Hub — Handcrafted Crochet Store</title>
+    <!-- Primary SEO -->
+    <meta
+      name="description"
+      content="Explore ready-to-ship handmade crochet pieces and custom made-to-order creations woven in small batches by The Artisan Hub."
+    />
 
-  <!-- Open Graph (WhatsApp, Facebook, Instagram, LinkedIn) -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="The Artisan Hub" />
-  <meta property="og:title" content="The Artisan Hub — Handcrafted Crochet Store" />
-  <meta property="og:description" content="Explore ready-to-ship handmade crochet pieces and custom made-to-order creations woven in small batches." />
-  <meta property="og:url" content="https://theartisanhub.dpdns.org/" />
-  <meta property="og:image" content="https://theartisanhub.dpdns.org/assets/logo.png" />
+    <!-- Open Graph (WhatsApp, Facebook, Instagram, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The Artisan Hub" />
+    <meta
+      property="og:title"
+      content="The Artisan Hub — Handcrafted Crochet Store"
+    />
+    <meta
+      property="og:description"
+      content="Explore ready-to-ship handmade crochet pieces and custom made-to-order creations woven in small batches."
+    />
+    <meta property="og:url" content="https://theartisanhub.dpdns.org/" />
+    <meta
+      property="og:image"
+      content="https://theartisanhub.dpdns.org/assets/logo.png"
+    />
 
-  <!-- Twitter / X Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="The Artisan Hub — Handcrafted Crochet Store" />
-  <meta name="twitter:description" content="Explore ready-to-ship handmade crochet pieces and custom made-to-order creations woven in small batches." />
-  <meta name="twitter:image" content="https://theartisanhub.dpdns.org/assets/logo.png" />
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/logo.png" />
-  <link rel="apple-touch-icon" href="assets/logo.png" />
-  <link rel="stylesheet" href="css/theme.css" />
-  <link rel="stylesheet" href="css/store.css" />
-  <script src="js/theme.js"></script>
-</head>
-<body>
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="The Artisan Hub — Handcrafted Crochet Store"
+    />
+    <meta
+      name="twitter:description"
+      content="Explore ready-to-ship handmade crochet pieces and custom made-to-order creations woven in small batches."
+    />
+    <meta
+      name="twitter:image"
+      content="https://theartisanhub.dpdns.org/assets/logo.png"
+    />
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png" />
+    <link rel="apple-touch-icon" href="assets/logo.png" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/store.css" />
+    <script src="js/theme.js"></script>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="store-header">
+      <div class="header-inner">
+        <a href="index.html" class="brand-link">
+          <img src="assets/logo.png" alt="The Artisan Hub Logo" />
+          <div>
+            <div class="brand-title">The Artisan Hub</div>
+            <div class="brand-tagline">
+              Curating Crafts. Celebrating Artisans
+            </div>
+          </div>
+        </a>
 
-  <!-- HEADER -->
-  <header class="store-header">
-    <div class="header-inner">
-      <a href="index.html" class="brand-link">
-        <img src="assets/logo.png" alt="The Artisan Hub Logo" />
-        <div>
-          <div class="brand-title">The Artisan Hub</div>
-          <div class="brand-tagline">Curating Crafts. Celebrating Artisans</div>
+        <div class="header-right">
+          <button id="open-track-btn" class="btn btn-outline track-btn">
+            📦 <span class="track-label-full">Track Order</span
+            ><span class="track-label-short">Track</span>
+          </button>
+
+          <button
+            id="my-orders-btn"
+            class="btn btn-outline"
+            style="display: none"
+          >
+            My Orders
+          </button>
+
+          <button id="open-cart-btn" class="btn btn-primary cart-btn">
+            🛒 <span class="cart-label">Cart</span>
+            <span id="cart-count" class="cart-count">0</span>
+          </button>
+
+          <a href="contact.html" class="btn btn-outline">Contact Us</a>
+          <button id="buyer-login-btn" class="btn btn-outline">Login</button>
+          <button
+            id="buyer-signout-btn"
+            class="btn btn-outline"
+            style="display: none"
+          >
+            Logout
+          </button>
+          <button
+            id="theme-toggle-btn"
+            class="btn btn-outline"
+            onclick="toggleTheme()"
+          >
+            🌙 Dark
+          </button>
         </div>
-      </a>
+      </div>
+    </header>
 
-      <div class="header-right">
-        <button id="open-track-btn" class="btn btn-outline track-btn">
-          📦 <span class="track-label-full">Track Order</span><span class="track-label-short">Track</span>
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Handmade Crochet, Crafted with Care</h1>
+      <p>
+        Explore ready-to-ship pieces and custom made-to-order creations woven in
+        small batches.
+      </p>
+    </section>
+
+    <!-- MAIN CATALOG -->
+    <main class="store-main">
+      <div class="controls-bar">
+        <div id="category-pills" class="category-pills">
+          <span class="pill-glider" aria-hidden="true"></span>
+          <button class="cat-pill active" data-cat="all">All</button>
+        </div>
+
+        <div class="search-expand-wrap" id="search-expand-wrap">
+          <button
+            type="button"
+            id="search-toggle-btn"
+            class="search-icon-btn"
+            aria-label="Search products"
+          >
+            🔍
+          </button>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search crochet items..."
+            aria-label="Search crochet items"
+          />
+        </div>
+      </div>
+
+      <div id="product-grid" class="product-grid">
+        <div class="empty-state">Loading products...</div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="store-footer">
+      © 2026 The Artisan Hub • Handcrafted Crochet Goods
+    </footer>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div id="detail-modal-backdrop" class="modal-backdrop">
+      <div class="surface-card detail-modal">
+        <button id="close-detail-modal" class="btn btn-outline modal-close-btn">
+          ✕
+        </button>
+        <div id="detail-content"></div>
+      </div>
+    </div>
+
+    <!-- CART DRAWER -->
+    <div id="cart-backdrop" class="drawer-backdrop"></div>
+    <aside id="cart-drawer" class="cart-drawer">
+      <div class="drawer-header">
+        <h3>Your Cart</h3>
+        <button
+          id="close-cart-btn"
+          class="btn btn-outline"
+          style="padding: 4px 10px"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="cart-items" class="drawer-items"></div>
+
+      <div class="drawer-footer">
+        <div class="subtotal-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">₹0</span>
+        </div>
+        <button id="checkout-btn" class="btn btn-accent" style="width: 100%">
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+    <!-- CHECKOUT MODAL -->
+    <div id="checkout-backdrop" class="modal-backdrop">
+      <div class="surface-card checkout-modal">
+        <button
+          id="close-checkout-modal"
+          class="btn btn-outline modal-close-btn"
+        >
+          ✕
         </button>
 
-        <button id="my-orders-btn" class="btn btn-outline" style="display: none;">My Orders</button>
+        <div id="checkout-error" class="checkout-error"></div>
 
-        <button id="open-cart-btn" class="btn btn-primary cart-btn">
-          🛒 <span class="cart-label">Cart</span> <span id="cart-count" class="cart-count">0</span>
-        </button>
+        <!-- STEP A: BUYER SIGN-IN (shown only if signed out) -->
+        <div id="checkout-step-auth" class="checkout-step">
+          <h3 class="checkout-title">Sign in to Checkout</h3>
+          <p class="checkout-subtitle">
+            Required so you can track your order safely.
+          </p>
 
-        <a href="contact.html" class="btn btn-outline">Contact Us</a>
-        <button id="buyer-login-btn" class="btn btn-outline">Login</button>
-        <button id="buyer-signout-btn" class="btn btn-outline" style="display: none;">Logout</button>
-        <button id="theme-toggle-btn" class="btn btn-outline" onclick="toggleTheme()">🌙 Dark</button>
-      </div>
-    </div>
-  </header>
+          <button
+            type="button"
+            id="google-signin-btn"
+            class="btn btn-outline"
+            style="width: 100%; margin-bottom: 12px"
+          >
+            Continue with Google
+          </button>
 
-  <!-- HERO -->
-  <section class="hero">
-    <h1>Handmade Crochet, Crafted with Care</h1>
-    <p>Explore ready-to-ship pieces and custom made-to-order creations woven in small batches.</p>
-  </section>
-
-  <!-- MAIN CATALOG -->
-  <main class="store-main">
-    <div class="controls-bar">
-      <div id="category-pills" class="category-pills">
-        <button class="cat-pill active" data-cat="all">All</button>
-      </div>
-      <input type="search" id="search-input" class="search-input" placeholder="Search crochet items..." />
-    </div>
-
-    <div id="product-grid" class="product-grid">
-      <div class="empty-state">Loading products...</div>
-    </div>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="store-footer">
-    © 2026 The Artisan Hub • Handcrafted Crochet Goods
-  </footer>
-
-  <!-- PRODUCT DETAIL MODAL -->
-  <div id="detail-modal-backdrop" class="modal-backdrop">
-    <div class="surface-card detail-modal">
-      <button id="close-detail-modal" class="btn btn-outline modal-close-btn">✕</button>
-      <div id="detail-content"></div>
-    </div>
-  </div>
-
-  <!-- CART DRAWER -->
-  <div id="cart-backdrop" class="drawer-backdrop"></div>
-  <aside id="cart-drawer" class="cart-drawer">
-    <div class="drawer-header">
-      <h3>Your Cart</h3>
-      <button id="close-cart-btn" class="btn btn-outline" style="padding: 4px 10px;">✕</button>
-    </div>
-
-    <div id="cart-items" class="drawer-items"></div>
-
-    <div class="drawer-footer">
-      <div class="subtotal-row">
-        <span>Subtotal</span>
-        <span id="cart-subtotal">₹0</span>
-      </div>
-      <button id="checkout-btn" class="btn btn-accent" style="width: 100%;">
-        Proceed to Checkout
-      </button>
-    </div>
-  </aside>
-<!-- CHECKOUT MODAL -->
-  <div id="checkout-backdrop" class="modal-backdrop">
-    <div class="surface-card checkout-modal">
-      <button id="close-checkout-modal" class="btn btn-outline modal-close-btn">✕</button>
-
-      <div id="checkout-error" class="checkout-error"></div>
-
-      <!-- STEP A: BUYER SIGN-IN (shown only if signed out) -->
-      <div id="checkout-step-auth" class="checkout-step">
-        <h3 class="checkout-title">Sign in to Checkout</h3>
-        <p class="checkout-subtitle">Required so you can track your order safely.</p>
-
-        <button type="button" id="google-signin-btn" class="btn btn-outline" style="width: 100%; margin-bottom: 12px;">
-          Continue with Google
-        </button>
-
-        <div style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">— OR —</div>
-
-        <form id="buyer-auth-form">
-          <div class="form-group">
-            <label for="buyer-email">Email</label>
-            <input type="email" id="buyer-email" class="form-control" required placeholder="you@example.com" />
+          <div
+            style="
+              text-align: center;
+              font-size: 0.8rem;
+              color: var(--text-muted);
+              margin-bottom: 12px;
+            "
+          >
+            — OR —
           </div>
-          <div class="form-group">
-            <label for="buyer-password">Password</label>
-            <input type="password" id="buyer-password" class="form-control" required minlength="6" placeholder="Min. 6 characters" />
-          </div>
-          <div style="display: flex; gap: 8px; margin-top: 12px;">
-            <button type="submit" class="btn btn-primary" style="flex: 1;" data-auth-mode="login">Sign In</button>
-            <button type="button" id="buyer-signup-btn" class="btn btn-outline" style="flex: 1;">Create Account</button>
-          </div>
-        </form>
-      </div>
 
-      <!-- STEP B: SHIPPING & UPI PAYMENT -->
-      <div id="checkout-step-pay" class="checkout-step">
-        <h3 class="checkout-title">Shipping &amp; UPI Payment</h3>
-        <p class="checkout-subtitle">Signed in as <strong id="buyer-email-display"></strong></p>
-
-        <form id="checkout-form">
-          <div class="form-grid-2">
+          <form id="buyer-auth-form">
             <div class="form-group">
-              <label for="ship-name">Full Name</label>
-              <input type="text" id="ship-name" class="form-control" required />
-            </div>
-            <div class="form-group">
-              <label for="ship-phone">Phone Number</label>
+              <label for="buyer-email">Email</label>
               <input
-                type="tel"
-                id="ship-phone"
+                type="email"
+                id="buyer-email"
                 class="form-control"
                 required
-                inputmode="numeric"
-                maxlength="10"
-                minlength="10"
-                pattern="[0-9]{10}"
-                placeholder="10-digit mobile number"
+                placeholder="you@example.com"
               />
             </div>
-          </div>
-
-          <div class="form-group">
-            <label for="ship-address">Street Address</label>
-            <textarea id="ship-address" class="form-control" rows="2" required placeholder="House/Flat no., Area, Landmark"></textarea>
-          </div>
-
-          <div class="form-grid-2">
             <div class="form-group">
-              <label for="ship-city">City</label>
-              <input type="text" id="ship-city" class="form-control" required />
-            </div>
-            <div class="form-group">
-              <label for="ship-pincode">Pincode</label>
+              <label for="buyer-password">Password</label>
               <input
-                type="text"
-                id="ship-pincode"
+                type="password"
+                id="buyer-password"
                 class="form-control"
                 required
-                inputmode="numeric"
-                maxlength="6"
                 minlength="6"
-                pattern="[0-9]{6}"
-                placeholder="6-digit pincode"
+                placeholder="Min. 6 characters"
               />
             </div>
-          </div>
-
-          <div class="upi-box">
-            <div style="font-size: 0.85rem; color: var(--text-muted);">Scan &amp; Pay via any UPI App</div>
-            <div style="font-size: 1.4rem; font-weight: 800; margin-top: 2px;" id="checkout-total-display">₹0</div>
-            <a
-              id="upi-pay-link"
-              href="#"
-              class="btn btn-primary"
-              style="display: none; width: 100%; margin: 10px 0; text-decoration: none; justify-content: center;"
-            >
-              📲 Pay <span id="upi-pay-amount">₹0</span> via UPI App
-            </a>
-            <p style="font-size: 0.78rem; color: var(--text-muted); margin: 4px 0 10px;">
-              If your app (like GPay or BHIM) shows a limit or request error, copy the UPI ID or save the QR below and pay directly inside the app.
-            </p>
-
-            <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;">
-              <button type="button" id="copy-upi-btn" class="btn btn-outline" style="width: 100%; justify-content: center;">
-                📋 Copy UPI ID: <span id="upi-id-label"></span>
-              </button>
-              <a
-                href="assets/upi-qr.png"
-                download="The-Artisan-Hub-UPI-QR.png"
-                class="btn btn-outline"
-                style="width: 100%; text-decoration: none; justify-content: center;"
+            <div style="display: flex; gap: 8px; margin-top: 12px">
+              <button
+                type="submit"
+                class="btn btn-primary"
+                style="flex: 1"
+                data-auth-mode="login"
               >
-                ⬇ Save QR Image (Upload in GPay / PhonePe)
-              </a>
+                Sign In
+              </button>
+              <button
+                type="button"
+                id="buyer-signup-btn"
+                class="btn btn-outline"
+                style="flex: 1"
+              >
+                Create Account
+              </button>
             </div>
-            <img src="assets/upi-qr.png" alt="UPI Payment QR Code" class="upi-qr-img" onerror="this.style.display='none'; document.getElementById('qr-missing-note').style.display='block';" />
-            <div id="qr-missing-note" style="display: none; font-size: 0.8rem; color: var(--text-muted); margin: 8px 0;">
-              (Add your QR image to <code>assets/upi-qr.png</code>)
+          </form>
+        </div>
+
+        <!-- STEP B: SHIPPING & UPI PAYMENT -->
+        <div id="checkout-step-pay" class="checkout-step">
+          <h3 class="checkout-title">Shipping &amp; UPI Payment</h3>
+          <p class="checkout-subtitle">
+            Signed in as <strong id="buyer-email-display"></strong>
+          </p>
+
+          <form id="checkout-form">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="ship-name">Full Name</label>
+                <input
+                  type="text"
+                  id="ship-name"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="ship-phone">Phone Number</label>
+                <input
+                  type="tel"
+                  id="ship-phone"
+                  class="form-control"
+                  required
+                  inputmode="numeric"
+                  maxlength="10"
+                  minlength="10"
+                  pattern="[0-9]{10}"
+                  placeholder="10-digit mobile number"
+                />
+              </div>
             </div>
-            <div class="form-group" style="text-align: left; margin-top: 12px;">
-              <label for="utr-input">
-                UPI Transaction ID / UTR Number <span style="color:#d9534f;">*</span>
-              </label>
-              <input
-                type="text"
-                id="utr-input"
-                name="upi_ref"
+
+            <div class="form-group">
+              <label for="ship-address">Street Address</label>
+              <textarea
+                id="ship-address"
                 class="form-control"
-                placeholder="Enter 12-digit UTR number"
-                inputmode="numeric"
-                maxlength="12"
-                minlength="12"
-                pattern="[0-9]{12}"
+                rows="2"
                 required
+                placeholder="House/Flat no., Area, Landmark"
+              ></textarea>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="ship-city">City</label>
+                <input
+                  type="text"
+                  id="ship-city"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="ship-pincode">Pincode</label>
+                <input
+                  type="text"
+                  id="ship-pincode"
+                  class="form-control"
+                  required
+                  inputmode="numeric"
+                  maxlength="6"
+                  minlength="6"
+                  pattern="[0-9]{6}"
+                  placeholder="6-digit pincode"
+                />
+              </div>
+            </div>
+
+            <div class="upi-box">
+              <div style="font-size: 0.85rem; color: var(--text-muted)">
+                Scan &amp; Pay via any UPI App
+              </div>
+              <div
+                style="font-size: 1.4rem; font-weight: 800; margin-top: 2px"
+                id="checkout-total-display"
+              >
+                ₹0
+              </div>
+              <a
+                id="upi-pay-link"
+                href="#"
+                class="btn btn-primary"
+                style="
+                  display: none;
+                  width: 100%;
+                  margin: 10px 0;
+                  text-decoration: none;
+                  justify-content: center;
+                "
+              >
+                📲 Pay <span id="upi-pay-amount">₹0</span> via UPI App
+              </a>
+              <p
+                style="
+                  font-size: 0.78rem;
+                  color: var(--text-muted);
+                  margin: 4px 0 10px;
+                "
+              >
+                If your app (like GPay or BHIM) shows a limit or request error,
+                copy the UPI ID or save the QR below and pay directly inside the
+                app.
+              </p>
+
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 8px;
+                  margin-bottom: 12px;
+                "
+              >
+                <button
+                  type="button"
+                  id="copy-upi-btn"
+                  class="btn btn-outline"
+                  style="width: 100%; justify-content: center"
+                >
+                  📋 Copy UPI ID: <span id="upi-id-label"></span>
+                </button>
+                <a
+                  href="assets/upi-qr.png"
+                  download="The-Artisan-Hub-UPI-QR.png"
+                  class="btn btn-outline"
+                  style="
+                    width: 100%;
+                    text-decoration: none;
+                    justify-content: center;
+                  "
+                >
+                  ⬇ Save QR Image (Upload in GPay / PhonePe)
+                </a>
+              </div>
+              <img
+                src="assets/upi-qr.png"
+                alt="UPI Payment QR Code"
+                class="upi-qr-img"
+                onerror="
+                  this.style.display = 'none';
+                  document.getElementById('qr-missing-note').style.display =
+                    'block';
+                "
               />
-              <small style="opacity:0.75; display:block; margin-top:4px;">
-                You'll find the 12-digit UTR / Ref No. in your GPay, PhonePe, or Paytm payment receipt.
-              </small>
+              <div
+                id="qr-missing-note"
+                style="
+                  display: none;
+                  font-size: 0.8rem;
+                  color: var(--text-muted);
+                  margin: 8px 0;
+                "
+              >
+                (Add your QR image to <code>assets/upi-qr.png</code>)
+              </div>
+              <div
+                class="form-group"
+                style="text-align: left; margin-top: 12px"
+              >
+                <label for="utr-input">
+                  UPI Transaction ID / UTR Number
+                  <span style="color: #d9534f">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="utr-input"
+                  name="upi_ref"
+                  class="form-control"
+                  placeholder="Enter 12-digit UTR number"
+                  inputmode="numeric"
+                  maxlength="12"
+                  minlength="12"
+                  pattern="[0-9]{12}"
+                  required
+                />
+                <small style="opacity: 0.75; display: block; margin-top: 4px">
+                  You'll find the 12-digit UTR / Ref No. in your GPay, PhonePe,
+                  or Paytm payment receipt.
+                </small>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              id="place-order-btn"
+              class="btn btn-accent progress-btn"
+              style="width: 100%"
+            >
+              <span class="progress-btn-fill" aria-hidden="true"></span>
+              <span class="progress-btn-label"
+                >Place Order (Pending Payment Verification)</span
+              >
+            </button>
+          </form>
+        </div>
+
+        <!-- STEP C: ORDER CONFIRMATION -->
+        <div
+          id="checkout-step-done"
+          class="checkout-step"
+          style="text-align: center; padding: 12px 0"
+        >
+          <div style="font-size: 2.5rem; margin-bottom: 8px">✅</div>
+          <h3 class="checkout-title">Order Placed!</h3>
+          <p class="checkout-subtitle">
+            Thank you for supporting handcrafted crochet. We will verify your
+            UPI payment and confirm shortly.
+          </p>
+          <div
+            class="surface-card"
+            style="padding: 12px; margin: 16px 0; font-size: 0.9rem"
+          >
+            <div>Order ID: <strong id="confirmed-order-id"></strong></div>
+            <div style="margin-top: 4px; color: var(--text-muted)">
+              Status: <strong>Pending Payment</strong>
             </div>
           </div>
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+              margin-bottom: 10px;
+            "
+          >
+            <a
+              id="whatsapp-admin-btn"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-accent"
+              style="
+                width: 100%;
+                text-decoration: none;
+                justify-content: center;
+              "
+            >
+              💬 Send Order &amp; Payment Details on WhatsApp
+            </a>
+            <a
+              id="track-order-btn"
+              href="track.html"
+              class="btn btn-outline"
+              style="
+                width: 100%;
+                text-decoration: none;
+                justify-content: center;
+              "
+            >
+              📦 Track This Order
+            </a>
+          </div>
+          <button
+            type="button"
+            id="done-continue-btn"
+            class="btn btn-primary"
+            style="width: 100%"
+          >
+            Continue Shopping
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- MY ORDERS MODAL -->
+    <div id="orders-modal-backdrop" class="modal-backdrop">
+      <div class="surface-card checkout-modal">
+        <button id="close-orders-modal" class="btn btn-outline modal-close-btn">
+          ✕
+        </button>
+        <h3 class="checkout-title">My Orders</h3>
+        <p class="checkout-subtitle" id="orders-subtitle">
+          Track the status of your orders.
+        </p>
+        <div
+          id="my-orders-list"
+          style="
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 12px;
+          "
+        ></div>
+      </div>
+    </div>
+    <!-- TRACK ORDER MODAL -->
+    <div id="track-modal-backdrop" class="modal-backdrop">
+      <div class="surface-card checkout-modal">
+        <button id="close-track-modal" class="btn btn-outline modal-close-btn">
+          ✕
+        </button>
+        <h3 class="checkout-title">Track Your Order</h3>
+        <p class="checkout-subtitle">
+          Enter your 8-character Order ID and 10-digit mobile number.
+        </p>
 
-          <button type="submit" id="place-order-btn" class="btn btn-accent" style="width: 100%;">
-            Place Order (Pending Payment Verification)
+        <form
+          id="modal-track-form"
+          style="display: flex; flex-direction: column; gap: 12px"
+        >
+          <div class="form-group">
+            <label for="modal-track-id">Order ID</label>
+            <input
+              type="text"
+              id="modal-track-id"
+              class="form-control"
+              placeholder="e.g. A1B2C3D4"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="modal-track-phone">10-Digit Mobile Number</label>
+            <input
+              type="tel"
+              id="modal-track-phone"
+              class="form-control"
+              inputmode="numeric"
+              maxlength="10"
+              minlength="10"
+              pattern="[0-9]{10}"
+              placeholder="9876543210"
+              required
+            />
+          </div>
+          <button
+            type="submit"
+            id="modal-track-submit"
+            class="btn btn-primary"
+            style="width: 100%"
+          >
+            Check Status
           </button>
         </form>
-      </div>
 
-      <!-- STEP C: ORDER CONFIRMATION -->
-      <div id="checkout-step-done" class="checkout-step" style="text-align: center; padding: 12px 0;">
-        <div style="font-size: 2.5rem; margin-bottom: 8px;">✅</div>
-        <h3 class="checkout-title">Order Placed!</h3>
+        <div
+          id="modal-track-error"
+          style="
+            display: none;
+            color: var(--status-danger-text);
+            font-size: 0.88rem;
+            margin-top: 12px;
+          "
+        ></div>
+        <div
+          id="modal-track-result"
+          style="display: none; margin-top: 16px"
+        ></div>
+      </div>
+    </div>
+    <!-- BUYER AUTH MODAL (MOBILE + PASSWORD) -->
+    <div id="auth-modal-backdrop" class="modal-backdrop">
+      <div class="surface-card checkout-modal" style="max-width: 400px">
+        <button id="close-auth-modal" class="btn btn-outline modal-close-btn">
+          ✕
+        </button>
+        <h3 id="auth-modal-title" class="checkout-title">Login</h3>
         <p class="checkout-subtitle">
-          Thank you for supporting handcrafted crochet. We will verify your UPI payment and confirm shortly.
+          Use your 10-digit mobile number and password.
         </p>
-        <div class="surface-card" style="padding: 12px; margin: 16px 0; font-size: 0.9rem;">
-          <div>Order ID: <strong id="confirmed-order-id"></strong></div>
-          <div style="margin-top: 4px; color: var(--text-muted);">Status: <strong>Pending Payment</strong></div>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;">
-          <a
-            id="whatsapp-admin-btn"
-            href="#"
-            target="_blank"
-            rel="noopener"
-            class="btn btn-accent"
-            style="width: 100%; text-decoration: none; justify-content: center;"
+
+        <div
+          id="auth-error"
+          class="checkout-error"
+          style="display: none; margin-bottom: 12px"
+        ></div>
+
+        <form
+          id="mobile-auth-form"
+          style="display: flex; flex-direction: column; gap: 12px"
+        >
+          <div class="form-group">
+            <label for="auth-phone">10-Digit Mobile Number</label>
+            <input
+              type="tel"
+              id="auth-phone"
+              class="form-control"
+              inputmode="numeric"
+              maxlength="10"
+              minlength="10"
+              pattern="[0-9]{10}"
+              placeholder="9876543210"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="auth-password">Password</label>
+            <input
+              type="password"
+              id="auth-password"
+              class="form-control"
+              minlength="6"
+              placeholder="Minimum 6 characters"
+              required
+            />
+          </div>
+
+          <button
+            type="submit"
+            id="auth-submit-btn"
+            class="btn btn-primary"
+            style="width: 100%"
           >
-            💬 Send Order &amp; Payment Details on WhatsApp
-          </a>
-          <a
-            id="track-order-btn"
-            href="track.html"
-            class="btn btn-outline"
-            style="width: 100%; text-decoration: none; justify-content: center;"
+            Login
+          </button>
+        </form>
+
+        <p
+          style="
+            text-align: center;
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin: 14px 0 0;
+          "
+        >
+          <span id="auth-switch-text">New here?</span>
+          <button
+            type="button"
+            id="auth-switch-btn"
+            style="
+              background: none;
+              border: none;
+              color: var(--accent, #2e7d32);
+              font-weight: 600;
+              cursor: pointer;
+              padding: 0;
+            "
           >
-            📦 Track This Order
-          </a>
-        </div>
-        <button type="button" id="done-continue-btn" class="btn btn-primary" style="width: 100%;">
-          Continue Shopping
-        </button>
+            Create Account
+          </button>
+        </p>
       </div>
     </div>
-  </div>
-  <!-- MY ORDERS MODAL -->
-  <div id="orders-modal-backdrop" class="modal-backdrop">
-    <div class="surface-card checkout-modal">
-      <button id="close-orders-modal" class="btn btn-outline modal-close-btn">✕</button>
-      <h3 class="checkout-title">My Orders</h3>
-      <p class="checkout-subtitle" id="orders-subtitle">Track the status of your orders.</p>
-      <div id="my-orders-list" style="display: flex; flex-direction: column; gap: 12px; margin-top: 12px;"></div>
-    </div>
-  </div>
-  <!-- TRACK ORDER MODAL -->
-  <div id="track-modal-backdrop" class="modal-backdrop">
-    <div class="surface-card checkout-modal">
-      <button id="close-track-modal" class="btn btn-outline modal-close-btn">✕</button>
-      <h3 class="checkout-title">Track Your Order</h3>
-      <p class="checkout-subtitle">
-        Enter your 8-character Order ID and 10-digit mobile number.
-      </p>
-
-      <form id="modal-track-form" style="display: flex; flex-direction: column; gap: 12px;">
-        <div class="form-group">
-          <label for="modal-track-id">Order ID</label>
-          <input type="text" id="modal-track-id" class="form-control" placeholder="e.g. A1B2C3D4" required />
-        </div>
-        <div class="form-group">
-          <label for="modal-track-phone">10-Digit Mobile Number</label>
-          <input
-            type="tel"
-            id="modal-track-phone"
-            class="form-control"
-            inputmode="numeric"
-            maxlength="10"
-            minlength="10"
-            pattern="[0-9]{10}"
-            placeholder="9876543210"
-            required
-          />
-        </div>
-        <button type="submit" id="modal-track-submit" class="btn btn-primary" style="width: 100%;">
-          Check Status
-        </button>
-      </form>
-
-      <div id="modal-track-error" style="display: none; color: var(--status-danger-text); font-size: 0.88rem; margin-top: 12px;"></div>
-      <div id="modal-track-result" style="display: none; margin-top: 16px;"></div>
-    </div>
-  </div>
-  <!-- BUYER AUTH MODAL (MOBILE + PASSWORD) -->
-  <div id="auth-modal-backdrop" class="modal-backdrop">
-    <div class="surface-card checkout-modal" style="max-width: 400px;">
-      <button id="close-auth-modal" class="btn btn-outline modal-close-btn">✕</button>
-      <h3 id="auth-modal-title" class="checkout-title">Login</h3>
-      <p class="checkout-subtitle">Use your 10-digit mobile number and password.</p>
-
-      <div id="auth-error" class="checkout-error" style="display: none; margin-bottom: 12px;"></div>
-
-      <form id="mobile-auth-form" style="display: flex; flex-direction: column; gap: 12px;">
-        <div class="form-group">
-          <label for="auth-phone">10-Digit Mobile Number</label>
-          <input
-            type="tel"
-            id="auth-phone"
-            class="form-control"
-            inputmode="numeric"
-            maxlength="10"
-            minlength="10"
-            pattern="[0-9]{10}"
-            placeholder="9876543210"
-            required
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="auth-password">Password</label>
-          <input
-            type="password"
-            id="auth-password"
-            class="form-control"
-            minlength="6"
-            placeholder="Minimum 6 characters"
-            required
-          />
-        </div>
-
-        <button type="submit" id="auth-submit-btn" class="btn btn-primary" style="width: 100%;">
-          Login
-        </button>
-      </form>
-
-      <p style="text-align: center; font-size: 0.86rem; color: var(--text-muted); margin: 14px 0 0;">
-        <span id="auth-switch-text">New here?</span>
-        <button type="button" id="auth-switch-btn" style="background: none; border: none; color: var(--accent, #2e7d32); font-weight: 600; cursor: pointer; padding: 0;">
-          Create Account
-        </button>
-      </p>
-    </div>
-  </div>
-  <script type="module" src="js/store.js"></script>
-</body>
+    <script type="module" src="js/store.js"></script>
+  </body>
 </html>

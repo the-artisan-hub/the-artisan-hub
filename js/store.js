@@ -10,14 +10,14 @@ import {
   query,
   where,
   orderBy,
-  serverTimestamp
+  serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import {
   signInWithPopup,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signOut,
-  onAuthStateChanged
+  onAuthStateChanged,
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 // DOM Refs
@@ -65,10 +65,15 @@ function saveCart() {
 
 // --- LOAD DATA ---
 async function initStore() {
+  renderSkeletons(6);
   try {
     const [catSnap, prodSnap] = await Promise.all([
-      getDocs(query(collection(db, "categories"), orderBy("sort_order", "asc"))),
-      getDocs(query(collection(db, "products"), where("is_listed", "==", true)))
+      getDocs(
+        query(collection(db, "categories"), orderBy("sort_order", "asc")),
+      ),
+      getDocs(
+        query(collection(db, "products"), where("is_listed", "==", true)),
+      ),
     ]);
 
     categories = catSnap.docs
@@ -87,32 +92,72 @@ async function initStore() {
 
 function renderCategoryPills() {
   categoryPills.innerHTML =
+    `<span class="pill-glider" aria-hidden="true"></span>` +
     `<button class="cat-pill ${activeCategory === "all" ? "active" : ""}" data-cat="all">All</button>` +
     categories
       .map(
         (c) =>
-          `<button class="cat-pill ${activeCategory === c.id ? "active" : ""}" data-cat="${c.id}">${c.name}</button>`
+          `<button class="cat-pill ${activeCategory === c.id ? "active" : ""}" data-cat="${c.id}">${c.name}</button>`,
       )
       .join("");
 
   categoryPills.querySelectorAll(".cat-pill").forEach((btn) => {
     btn.addEventListener("click", () => {
       activeCategory = btn.dataset.cat;
-      categoryPills.querySelectorAll(".cat-pill").forEach((b) => b.classList.remove("active"));
+      categoryPills
+        .querySelectorAll(".cat-pill")
+        .forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
+      movePillGlider();
       renderProducts();
     });
   });
+  requestAnimationFrame(movePillGlider);
+  setTimeout(movePillGlider, 50);
 }
+function movePillGlider() {
+  const glider = categoryPills.querySelector(".pill-glider");
+  const activeBtn = categoryPills.querySelector(".cat-pill.active");
+  if (!glider || !activeBtn) return;
+
+  glider.style.width = `${activeBtn.offsetWidth}px`;
+  glider.style.height = "2.5px";
+  glider.style.top = "auto";
+  glider.style.bottom = "0";
+  glider.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+
+  activeBtn.scrollIntoView({
+    behavior: "smooth",
+    inline: "nearest",
+    block: "nearest",
+  });
+}
+
+window.addEventListener("resize", movePillGlider);
 
 searchInput.addEventListener("input", (e) => {
   searchTerm = e.target.value.trim().toLowerCase();
   renderProducts();
 });
 
+const searchExpandWrap = document.getElementById("search-expand-wrap");
+const searchToggleBtn = document.getElementById("search-toggle-btn");
+
+searchToggleBtn?.addEventListener("click", () => {
+  searchExpandWrap?.classList.add("expanded");
+  searchInput.focus();
+});
+
+searchInput.addEventListener("blur", () => {
+  if (!searchInput.value.trim()) {
+    searchExpandWrap?.classList.remove("expanded");
+  }
+});
+
 function renderProducts() {
   const filtered = products.filter((p) => {
-    const matchesCat = activeCategory === "all" || p.category_id === activeCategory;
+    const matchesCat =
+      activeCategory === "all" || p.category_id === activeCategory;
     const matchesSearch =
       !searchTerm ||
       (p.name || "").toLowerCase().includes(searchTerm) ||
@@ -127,7 +172,7 @@ function renderProducts() {
   }
 
   productGrid.innerHTML = filtered
-    .map((p) => {
+    .map((p, idx) => {
       const thumb = (p.images && p.images[0]) || "assets/logo.png";
       const outOfStock = !p.is_made_to_order && (p.stock ?? 0) <= 0;
       const badgeHtml = p.is_made_to_order
@@ -137,7 +182,7 @@ function renderProducts() {
           : "";
 
       return `
-      <article class="surface-card product-card">
+      <article class="surface-card product-card handoff-in" style="animation-delay:${Math.min(idx * 35, 280)}ms;">
         <div class="card-img-wrap" data-open-prod="${p.id}">
           <img src="${thumb}" alt="${p.name}" loading="lazy" />
           ${badgeHtml}
@@ -175,7 +220,8 @@ function openProductDetail(id) {
   const p = products.find((item) => item.id === id);
   if (!p) return;
 
-  const imgs = Array.isArray(p.images) && p.images.length ? p.images : ["assets/logo.png"];
+  const imgs =
+    Array.isArray(p.images) && p.images.length ? p.images : ["assets/logo.png"];
   const outOfStock = !p.is_made_to_order && (p.stock ?? 0) <= 0;
   const stockText = p.is_made_to_order
     ? `<span class="badge badge-warn">Made to Order</span>`
@@ -193,7 +239,7 @@ function openProductDetail(id) {
                 ${imgs
                   .map(
                     (url, i) =>
-                      `<img src="${url}" alt="View ${i + 1}" class="${i === 0 ? "active" : ""}" data-thumb-src="${url}" />`
+                      `<img src="${url}" alt="View ${i + 1}" class="${i === 0 ? "active" : ""}" data-thumb-src="${url}" />`,
                   )
                   .join("")}
               </div>`
@@ -223,7 +269,9 @@ function openProductDetail(id) {
   detailContent.querySelectorAll("[data-thumb-src]").forEach((thumb) => {
     thumb.addEventListener("click", () => {
       document.getElementById("detail-main-img").src = thumb.dataset.thumbSrc;
-      detailContent.querySelectorAll("[data-thumb-src]").forEach((t) => t.classList.remove("active"));
+      detailContent
+        .querySelectorAll("[data-thumb-src]")
+        .forEach((t) => t.classList.remove("active"));
       thumb.classList.add("active");
     });
   });
@@ -255,7 +303,7 @@ function addToCart(productId) {
   if (!p) return;
 
   const existing = cart.find((item) => item.id === productId);
-  const maxStock = p.is_made_to_order ? 99 : p.stock ?? 0;
+  const maxStock = p.is_made_to_order ? 99 : (p.stock ?? 0);
 
   if (existing) {
     if (existing.qty >= maxStock) {
@@ -270,7 +318,7 @@ function addToCart(productId) {
       price: Number(p.price) || 0,
       image: (p.images && p.images[0]) || "assets/logo.png",
       qty: 1,
-      maxStock
+      maxStock,
     });
   }
   saveCart();
@@ -318,21 +366,25 @@ function renderCart() {
             <button class="btn btn-outline" style="margin-left:auto;padding:2px 8px;font-size:0.74rem;color:var(--status-danger-text);" data-cart-rem="${item.id}">Remove</button>
           </div>
         </div>
-      </div>`
+      </div>`,
     )
     .join("");
 
-  cartItemsEl.querySelectorAll("[data-cart-dec]").forEach((b) =>
-    b.addEventListener("click", () => updateQty(b.dataset.cartDec, -1))
-  );
-  cartItemsEl.querySelectorAll("[data-cart-inc]").forEach((b) =>
-    b.addEventListener("click", () => updateQty(b.dataset.cartInc, 1))
-  );
+  cartItemsEl
+    .querySelectorAll("[data-cart-dec]")
+    .forEach((b) =>
+      b.addEventListener("click", () => updateQty(b.dataset.cartDec, -1)),
+    );
+  cartItemsEl
+    .querySelectorAll("[data-cart-inc]")
+    .forEach((b) =>
+      b.addEventListener("click", () => updateQty(b.dataset.cartInc, 1)),
+    );
   cartItemsEl.querySelectorAll("[data-cart-rem]").forEach((b) =>
     b.addEventListener("click", () => {
       cart = cart.filter((i) => i.id !== b.dataset.cartRem);
       saveCart();
-    })
+    }),
   );
 }
 
@@ -483,7 +535,11 @@ onAuthStateChanged(auth, (user) => {
     buyerSignoutBtn.style.display = user ? "inline-flex" : "none";
   }
 
-  if (checkoutBackdrop.classList.contains("open") && stepAuth.classList.contains("active") && user) {
+  if (
+    checkoutBackdrop.classList.contains("open") &&
+    stepAuth.classList.contains("active") &&
+    user
+  ) {
     clearCheckoutError();
     if (afterAuthAction === "orders") {
       afterAuthAction = "checkout";
@@ -524,7 +580,7 @@ buyerAuthForm.addEventListener("submit", async (e) => {
     await signInWithEmailAndPassword(
       auth,
       document.getElementById("buyer-email").value.trim(),
-      document.getElementById("buyer-password").value
+      document.getElementById("buyer-password").value,
     );
   } catch (err) {
     showCheckoutError(err.message || "Sign-in failed.");
@@ -536,7 +592,9 @@ buyerSignupBtn.addEventListener("click", async () => {
   const email = document.getElementById("buyer-email").value.trim();
   const pass = document.getElementById("buyer-password").value;
   if (!email || pass.length < 6) {
-    showCheckoutError("Enter a valid email and a password of at least 6 characters.");
+    showCheckoutError(
+      "Enter a valid email and a password of at least 6 characters.",
+    );
     return;
   }
   try {
@@ -568,13 +626,21 @@ checkoutForm.addEventListener("submit", async (e) => {
     return;
   }
   if (!/^\d{12}$/.test(upiRefVal)) {
-    showCheckoutError("Please enter a valid 12-digit UPI UTR / Transaction ID.");
+    showCheckoutError(
+      "Please enter a valid 12-digit UPI UTR / Transaction ID.",
+    );
     utrInput?.focus();
     return;
   }
 
   placeOrderBtn.disabled = true;
-  placeOrderBtn.textContent = "Placing Order...";
+
+  const btnLabel =
+    placeOrderBtn.querySelector(".progress-btn-label") || placeOrderBtn;
+  placeOrderBtn.disabled = true;
+  placeOrderBtn.classList.add("is-progress");
+  placeOrderBtn.classList.remove("is-complete");
+  btnLabel.textContent = "Verifying & Placing Order...";
 
   const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
   const orderPayload = {
@@ -585,7 +651,7 @@ checkoutForm.addEventListener("submit", async (e) => {
       name: i.name,
       price: i.price,
       qty: i.qty,
-      line_total: i.price * i.qty
+      line_total: i.price * i.qty,
     })),
     subtotal,
     total: subtotal,
@@ -594,13 +660,13 @@ checkoutForm.addEventListener("submit", async (e) => {
       phone: phoneVal,
       address: document.getElementById("ship-address").value.trim(),
       city: document.getElementById("ship-city").value.trim(),
-      pincode: pincodeVal
+      pincode: pincodeVal,
     },
     payment_method: "UPI (Offline QR)",
     upi_ref: upiRefVal,
     order_status: "Pending Payment",
     payment_status: "Pending",
-    created_at: serverTimestamp()
+    created_at: serverTimestamp(),
   };
 
   try {
@@ -608,7 +674,9 @@ checkoutForm.addEventListener("submit", async (e) => {
     const utrDocRef = doc(db, "used_utrs", upiRefVal);
     const utrSnap = await getDoc(utrDocRef);
     if (utrSnap.exists()) {
-      showCheckoutError("This UTR number has already been used for another order.");
+      showCheckoutError(
+        "This UTR number has already been used for another order.",
+      );
       utrInput?.focus();
       return;
     }
@@ -624,9 +692,9 @@ checkoutForm.addEventListener("submit", async (e) => {
           phone: orderPayload.shipping.phone,
           address: orderPayload.shipping.address,
           city: orderPayload.shipping.city,
-          pincode: orderPayload.shipping.pincode
+          pincode: orderPayload.shipping.pincode,
         },
-        { merge: true }
+        { merge: true },
       );
     }
     confirmedOrderId.textContent = docRef.id.slice(0, 8).toUpperCase();
@@ -659,14 +727,38 @@ checkoutForm.addEventListener("submit", async (e) => {
     cart = [];
     saveCart();
     checkoutForm.reset();
+    placeOrderBtn.classList.remove("is-progress");
+    placeOrderBtn.classList.add("is-complete");
+    btnLabel.textContent = "Order Confirmed ✓";
+    await new Promise((r) => setTimeout(r, 450));
     showStep(stepDone);
   } catch (err) {
     showCheckoutError("Could not place order: " + err.message);
   } finally {
     placeOrderBtn.disabled = false;
+    placeOrderBtn.classList.remove("is-progress", "is-complete");
     placeOrderBtn.textContent = "Place Order (Pending Payment Verification)";
   }
 });
+
+function renderSkeletons(count = 6) {
+  productGrid.innerHTML = Array.from({ length: count })
+    .map(
+      () => `
+      <article class="surface-card product-card skeleton-card" aria-hidden="true">
+        <div class="skeleton-shimmer skel-img"></div>
+        <div class="card-body">
+          <div class="skeleton-shimmer skel-line short"></div>
+          <div class="skeleton-shimmer skel-line title"></div>
+          <div class="card-footer">
+            <div class="skeleton-shimmer skel-line price"></div>
+            <div class="skeleton-shimmer skel-btn"></div>
+          </div>
+        </div>
+      </article>`,
+    )
+    .join("");
+}
 
 initStore();
 // --- MY ORDERS (BUYER STATUS TRACKER) ---
@@ -678,8 +770,10 @@ const ordersSubtitle = document.getElementById("orders-subtitle");
 
 function statusBadgeClass(status) {
   const s = (status || "").toLowerCase();
-  if (s.includes("delivered") || s.includes("confirmed") || s === "paid") return "badge-ok";
-  if (s.includes("cancel") || s.includes("reject") || s.includes("reversed")) return "badge-danger";
+  if (s.includes("delivered") || s.includes("confirmed") || s === "paid")
+    return "badge-ok";
+  if (s.includes("cancel") || s.includes("reject") || s.includes("reversed"))
+    return "badge-danger";
   return "badge-warn";
 }
 
@@ -692,13 +786,15 @@ async function openMyOrders() {
       <div style="text-align:center;padding:16px 0;">
         <button type="button" id="orders-signin-trigger" class="btn btn-primary">Sign In / Create Account</button>
       </div>`;
-    document.getElementById("orders-signin-trigger").addEventListener("click", () => {
-      ordersModalBackdrop.classList.remove("open");
-      afterAuthAction = "orders";
-      setAuthMode(false);
-      authForm.reset();
-      authModalBackdrop.classList.add("open");
-    });
+    document
+      .getElementById("orders-signin-trigger")
+      .addEventListener("click", () => {
+        ordersModalBackdrop.classList.remove("open");
+        afterAuthAction = "orders";
+        setAuthMode(false);
+        authForm.reset();
+        authModalBackdrop.classList.add("open");
+      });
     return;
   }
 
@@ -708,7 +804,7 @@ async function openMyOrders() {
   try {
     const q = query(
       collection(db, "orders"),
-      where("user_id", "==", currentUser.uid)
+      where("user_id", "==", currentUser.uid),
     );
     const snap = await getDocs(q);
 
@@ -719,18 +815,24 @@ async function openMyOrders() {
 
     const orders = snap.docs
       .map((d) => ({ id: d.id, ...d.data() }))
-      .sort((a, b) => (b.created_at?.seconds || 0) - (a.created_at?.seconds || 0));
+      .sort(
+        (a, b) => (b.created_at?.seconds || 0) - (a.created_at?.seconds || 0),
+      );
 
     myOrdersList.innerHTML = orders
       .map((o) => {
         const shortId = o.id.slice(0, 8).toUpperCase();
         const dateStr = o.created_at?.toDate
-          ? o.created_at.toDate().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
+          ? o.created_at.toDate().toLocaleDateString("en-IN", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+            })
           : "Just now";
         const itemsSummary = (o.items || [])
           .map((i) => `${i.name} × ${i.qty}`)
           .join(", ");
-const hasShipment = o.courier_name || o.awb_number;
+        const hasShipment = o.courier_name || o.awb_number;
         const shipmentHtml = hasShipment
           ? `<div style="font-size:0.82rem;background:var(--bg-muted);padding:6px 10px;border-radius:var(--radius-sm);margin:6px 0;">
                🚚 <strong>${o.courier_name || "Courier"}</strong>${o.awb_number ? ` — AWB: <code>${o.awb_number}</code>` : ""}
@@ -763,9 +865,12 @@ const hasShipment = o.courier_name || o.awb_number;
 }
 
 myOrdersBtn.addEventListener("click", openMyOrders);
-closeOrdersModalBtn.addEventListener("click", () => ordersModalBackdrop.classList.remove("open"));
+closeOrdersModalBtn.addEventListener("click", () =>
+  ordersModalBackdrop.classList.remove("open"),
+);
 ordersModalBackdrop.addEventListener("click", (e) => {
-  if (e.target === ordersModalBackdrop) ordersModalBackdrop.classList.remove("open");
+  if (e.target === ordersModalBackdrop)
+    ordersModalBackdrop.classList.remove("open");
 });
 // --- MOBILE HEADER MENU TOGGLE ---
 const menuToggleBtn = document.getElementById("menu-toggle-btn");
@@ -790,7 +895,10 @@ if (menuToggleBtn && headerActions) {
 
   // Close menu when tapping outside
   document.addEventListener("click", (e) => {
-    if (!headerActions.contains(e.target) && !menuToggleBtn.contains(e.target)) {
+    if (
+      !headerActions.contains(e.target) &&
+      !menuToggleBtn.contains(e.target)
+    ) {
       headerActions.classList.remove("open");
       menuToggleBtn.setAttribute("aria-expanded", "false");
       menuToggleBtn.textContent = "☰";
@@ -820,7 +928,8 @@ if (openTrackBtn && trackModalBackdrop) {
   });
 
   trackModalBackdrop.addEventListener("click", (e) => {
-    if (e.target === trackModalBackdrop) trackModalBackdrop.classList.remove("open");
+    if (e.target === trackModalBackdrop)
+      trackModalBackdrop.classList.remove("open");
   });
 
   modalTrackPhone?.addEventListener("input", (e) => {
@@ -836,7 +945,8 @@ if (openTrackBtn && trackModalBackdrop) {
     const phone = modalTrackPhone.value.trim();
 
     if (!shortId || !/^\d{10}$/.test(phone)) {
-      modalTrackError.textContent = "Please enter a valid Order ID and 10-digit mobile number.";
+      modalTrackError.textContent =
+        "Please enter a valid Order ID and 10-digit mobile number.";
       modalTrackError.style.display = "block";
       return;
     }
@@ -845,19 +955,28 @@ if (openTrackBtn && trackModalBackdrop) {
     modalTrackSubmit.textContent = "Checking...";
 
     try {
-      const q = query(collection(db, "orders"), where("shipping.phone", "==", phone));
+      const q = query(
+        collection(db, "orders"),
+        where("shipping.phone", "==", phone),
+      );
       const snap = await getDocs(q);
-      const match = snap.docs.find((d) => d.id.slice(0, 8).toUpperCase() === shortId);
+      const match = snap.docs.find(
+        (d) => d.id.slice(0, 8).toUpperCase() === shortId,
+      );
 
       if (!match) {
-        modalTrackError.textContent = "No order found matching that Order ID and mobile number.";
+        modalTrackError.textContent =
+          "No order found matching that Order ID and mobile number.";
         modalTrackError.style.display = "block";
         return;
       }
 
       const o = match.data();
       const itemsHtml = (o.items || [])
-        .map((i) => `<li style="margin: 4px 0;">${i.name} × ${i.qty} — ₹${i.line_total}</li>`)
+        .map(
+          (i) =>
+            `<li style="margin: 4px 0;">${i.name} × ${i.qty} — ₹${i.line_total}</li>`,
+        )
         .join("");
       const awbHtml =
         o.courier_name || o.awb_number
@@ -918,7 +1037,9 @@ function setAuthMode(register) {
   authErrorEl.style.display = "none";
   authTitle.textContent = register ? "Create Account" : "Login";
   authSubmitBtn.textContent = register ? "Create Account" : "Login";
-  authSwitchText.textContent = register ? "Already have an account?" : "New here?";
+  authSwitchText.textContent = register
+    ? "Already have an account?"
+    : "New here?";
   authSwitchBtn.textContent = register ? "Login" : "Create Account";
 }
 
@@ -984,15 +1105,13 @@ authForm?.addEventListener("submit", async (e) => {
     } else {
       afterAuthAction = null;
     }
-  }
-
-  catch (err) {
+  } catch (err) {
     authErrorEl.textContent =
       err.code === "auth/email-already-in-use"
         ? "This mobile number is already registered. Please log in."
         : err.code === "auth/invalid-credential"
-        ? "Incorrect mobile number or password."
-        : err.message;
+          ? "Incorrect mobile number or password."
+          : err.message;
     authErrorEl.style.display = "block";
   } finally {
     authSubmitBtn.disabled = false;
@@ -1005,8 +1124,10 @@ buyerSignoutBtn?.addEventListener("click", () => signOut(auth));
 // Update UI & auto-fill checkout when logged in
 onAuthStateChanged(auth, async (user) => {
   if (myOrdersBtn) myOrdersBtn.style.display = user ? "inline-flex" : "none";
-  if (buyerLoginBtn) buyerLoginBtn.style.display = user ? "none" : "inline-flex";
-  if (buyerSignoutBtn) buyerSignoutBtn.style.display = user ? "inline-flex" : "none";
+  if (buyerLoginBtn)
+    buyerLoginBtn.style.display = user ? "none" : "inline-flex";
+  if (buyerSignoutBtn)
+    buyerSignoutBtn.style.display = user ? "inline-flex" : "none";
 
   if (!user) return;
 
